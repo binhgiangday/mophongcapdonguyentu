@@ -10,7 +10,7 @@ def blocks(file):
   assert np.isfinite(a).all().all(),file
   if 'Lz' in a:
    assert (a[['Lx','Ly','Lz']]>0).all().all()
-   assert a[['Lx','Ly','Lz']].pct_change().abs().max().max()<.02
+   assert len(a)==1 or a[['Lx','Ly','Lz']].pct_change().abs().max().max()<.02
   out.append(a)
  return out
 def plot(ds,name):
@@ -41,7 +41,7 @@ for d,n in zip([0,15,25,35],[15552,15439,15093,14309]):
  summary.append([d/10,t.Temp.mean(),t.Temp.std(),t.Pxx.mean(),t.Pyy.mean(),t.Pzz.mean(),b.Temp.mean(),b.Pxx.mean(),b.Pyy.mean()])
 pd.DataFrame(summary,columns='nm tail_K sd_K Pxx_bar Pyy_bar Pzz_bar load_K load_Pxx_bar load_Pyy_bar'.split()).to_csv('balance.csv',index=False)
 plot(eq,'npt');plot(load,'pull')
-for f in glob.glob('snapshot/*eq*log'):
+for f in glob.glob('snapshot/full35.eq.*log'):
  a=blocks(f)[-1]
  a.to_csv('production35.csv',index=False)
  plot([('3.5 nm production',a,123173)],'production35')
