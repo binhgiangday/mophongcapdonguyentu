@@ -1,0 +1,6 @@
+\section{Interpretation and limitations}
+\textbf{Sensitivity to uniform strain.} A separate diagnostic maps fractional coordinates to the post-NPT cell, removing the homogeneous box stretch without relaxing any atoms. At 15\% the dense crystal changes from 2,162 of 15,552 BCC labels to 100\% BCC under this mapping. Its FCC-like labels are therefore sensitive to tetragonal distortion. At 20\% the same mapping restores only 67.4\% BCC. Residual disorder or nonuniform deformation warrants further investigation. The mapping cannot establish reversibility, a stable phase transition or a twin orientation relationship.
+ 
+\textbf{Numerical limits.} The 2.5 nm minimization stopped at a zero line-search step with maximum force component $1.27\times10^{-6}$ eV/\AA. The other three reached the force criterion. The short NPT interval allows little time for barostat relaxation. Zero pressure is a target and lateral pressures fluctuate. A single velocity seed per geometry provides no estimate of run-to-run uncertainty. Small changes between neighbors should be checked with replicate seeds and a fit-window study.
+\section{Conclusions}
+\input{conclusion.tex}

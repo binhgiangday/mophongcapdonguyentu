@@ -1,0 +1,9 @@
+# Local intermediates only. Compressed inputs, pilot dumps and simulation logs are tracked.
+*.npz
+*.lmp
+*.tmp
+test.dump
+report.aux
+report.out
+report.log
+full*.dump.gz

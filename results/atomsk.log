@@ -1,0 +1,16 @@
+ ___________________________________________________
+|              ___________                          |
+|     o---o    A T O M S K                          |
+|    o---o|    Version Beta 0.13.1                  |
+|    |   |o    (C) 2010 Pierre Hirel                |
+|    o---o     https://atomsk.univ-lille.fr         |
+|___________________________________________________|
+>>> Creating system:
+..> Bcc Ta oriented X=[100], Y=[010], Z=[001].
+..> System was successfully created.
+>>> Duplicating the system: 36 x 36 x 48
+..> System was successfully duplicated (124416 atoms).
+>>> Writing output file(s) (124416 atoms):
+..> Successfully wrote LAMMPS data file: ref.lmp
+\o/ Program terminated successfully!
+    Total time: 0.254 s.; CPU time: 0.254 s.

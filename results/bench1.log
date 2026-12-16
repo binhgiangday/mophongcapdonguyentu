@@ -1,0 +1,59 @@
+LAMMPS (22 Jul 2025 - Update 4)
+  using 1 OpenMP thread(s) per MPI task
+units metal
+read_data ref.lmp
+Reading data file ...
+  orthogonal box = (0 0 0) to (118.944 118.944 158.592)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  124416 atoms
+  read_data CPU = 0.227 seconds
+pair_style eam/alloy
+pair_coeff * * Ta1_Ravelo_2013.eam.alloy Ta
+neighbor 1 bin
+velocity all create 300 84532
+fix eq all npt temp 300 300 0.1 iso 0 0 1
+run 80
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6.3
+  ghost atom cutoff = 6.3
+  binsize = 3.15, bins = 38 38 51
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 44.9 | 44.9 | 44.9 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   300           -1007769.6      0             -1002945        2296.7368      2243708.1    
+        80   46.501033     -1003621.7      0             -1002873.8     -2109.8913      2249039.3    
+Loop time of 6.96546 on 1 procs for 80 steps with 124416 atoms
+
+Performance: 0.992 ns/day, 24.186 hours/ns, 11.485 timesteps/s, 1.429 Matom-step/s
+99.7% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 6.4345     | 6.4345     | 6.4345     |   0.0 | 92.38
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.053804   | 0.053804   | 0.053804   |   0.0 |  0.77
+Output  | 0.00057466 | 0.00057466 | 0.00057466 |   0.0 |  0.01
+Modify  | 0.42668    | 0.42668    | 0.42668    |   0.0 |  6.13
+Other   |            | 0.04994    |            |       |  0.72
+
+Nlocal:         124416 ave      124416 max      124416 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:          36355 ave       36355 max       36355 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:    3.60806e+06 ave 3.60806e+06 max 3.60806e+06 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 3608064
+Ave neighs/atom = 29
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:07

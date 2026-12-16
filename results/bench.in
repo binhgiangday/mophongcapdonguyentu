@@ -1,0 +1,8 @@
+units metal
+read_data ref.lmp
+pair_style eam/alloy
+pair_coeff * * Ta1_Ravelo_2013.eam.alloy Ta
+neighbor 1 bin
+velocity all create 300 84532
+fix eq all npt temp 300 300 0.1 iso 0 0 1
+run 80
