@@ -1,0 +1,18 @@
+units metal
+read_data full35.lmp.gz
+pair_style eam/alloy
+pair_coeff * * Ta1_Ravelo_2013.eam.alloy Ta
+neighbor 1 bin
+neigh_modify delay 0 every 1 check yes
+timestep 0.001
+thermo 100
+thermo_style custom step temp pe ke etotal pxx pyy pzz lx ly lz
+thermo_modify flush yes lost error
+min_style cg
+minimize 0 1e-6 500 5000
+reset_timestep 0
+velocity all create 300 84532 mom yes
+fix eq all npt temp 300 300 0.1 iso 0 0 1
+restart 1000 live/full35.eq.restart.a live/full35.eq.restart.b
+run 30000 upto
+write_restart live/full35.eq.tmp

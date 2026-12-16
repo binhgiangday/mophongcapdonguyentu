@@ -1,0 +1,37 @@
+units metal
+boundary p p p
+read_data ${case}.lmp.gz
+pair_style eam/alloy
+pair_coeff * * Ta1_Ravelo_2013.eam.alloy Ta
+neighbor 1 bin
+neigh_modify delay 0 every 1 check yes
+timestep 0.001
+thermo 100
+thermo_style custom step temp pe ke etotal pxx pyy pzz lx ly lz
+min_style cg
+minimize 0 1e-6 500 5000
+reset_timestep 0
+velocity all create 300 84532 mom yes
+fix eq all npt temp 300 300 0.1 iso 0 0 1
+run ${eqsteps}
+unfix eq
+reset_timestep 0
+variable L equal $(lz)
+variable eps equal lz/v_L-1
+variable sig equal -pzz/10000
+fix lat all npt temp 300 300 0.1 x 0 0 1 y 0 0 1
+variable count equal ${steps}
+fix pull all deform 1 z erate $(200.0/v_count) remap x
+compute s all stress/atom NULL virial
+thermo $(v_count/500:%.0f)
+thermo_style custom step v_eps v_sig temp pe ke etotal pxx pyy pzz lx ly lz
+thermo_modify format float %.12g
+run ${steps}
+unfix pull
+fix reverse all deform 1 z vel $(-v_L*0.04) remap x
+run 5000
+unfix reverse
+unfix lat
+fix rest all npt temp 300 300 0.1 aniso 0 0 1
+run 3000
+write_dump all custom/gz ${case}.residual.gz id type x y z

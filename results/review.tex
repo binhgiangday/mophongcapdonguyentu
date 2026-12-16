@@ -1,0 +1,42 @@
+\section{Audit of the archived simulations}
+The three benchmark logs and four pilot logs terminate normally. No lost-atom error, nonfinite thermodynamic entry, warning or dangerous neighbor rebuild appears in those records. Rechecking atom counts and strain at all 84 frames supplements the log check. All printed dimensions stay positive with no jump of 2\% between consecutive samples within a stage. Loading $L_z/L_{z,0}$ follows $1+4\times10^{-5}n$ at every pilot sample. These checks address integration and data integrity. They cannot establish thermodynamic convergence.
+
+\textbf{Potential provenance.} A new HTTPS download of the NIST Ta1 EAM/alloy table matched the archived bytes by SHA-256. The header names Ravelo and Ta1, the single species is Ta and the cutoff is 5.3 \AA. The digest below is a local comparison with the repository download.
+\begin{Verbatim}[fontsize=\footnotesize]
+d3be7e5aca3d0a11d7bb7f68d3464f9aa31d9ea85c264490349ff1bb1c2526d5
+\end{Verbatim}
+\panel{.90}{npt}{Pilot isotropic NPT. Positive pressure denotes compression. The large early temperature dip accompanies energy transfer from the initialized velocities into lattice vibrations.}
+The last six samples (1.0--1.5 ps) average 299.85--300.23 K. Component means range from $-142$ to $+226$ bar. These short, correlated windows cannot demonstrate stationary zero pressure. Longer block averages are essential before interpreting small strength differences.
+\clearpage
+\section{Loading stability and elastic reference}
+\panel{.94}{pull}{Pilot loading. The axial pressure has the opposite sign to tensile stress. Only the lateral components have zero targets. Box lengths are instantaneous.}
+Mean temperatures span 301.66--302.16 K. Lateral means lie between $-157$ and $-121$ bar. The transverse contraction and increasing potential energy accompany extension. The transient lateral oscillations overlap the early regression interval.
+
+\textbf{Independent elastic reference.} As a room-temperature estimate, use representative single-crystal stiffnesses $C_{11}=266.3$ and $C_{12}=158.2$ GPa (see the ultrasonic data compilation in Ref.~\cite{elastic}). Inverting the cubic stiffness matrix gives
+\[
+ E_{001}=\frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}+C_{12}}=148.39\ {\rm GPa}.
+\]
+The dense pilot gives 122.44 GPa at a nominal 300 K, 17.5\% below this estimate. Temperature transients, rate, fitting and the force field all enter this comparison. The literature estimate is independent of the MD trajectory. It is not an independent isothermal calculation of the Ta1 elastic tensor.
+\clearpage
+\section{Defect identification controls}
+\begin{center}
+\includegraphics[width=.38\linewidth]{ovito-stress}\hfill
+\includegraphics[width=.38\linewidth]{ovito-ptm}
+
+\includegraphics[width=.39\linewidth]{mesh}\hfill
+\includegraphics[width=.50\linewidth]{screw}
+\end{center}
+\textbf{OVITO renders.} Upper left, pilot 3.5 nm central XZ slab at 10\% strain, axial stress from blue ($-12$) through white ($+6$) to red ($+24$ GPa). Upper right, the same slab at 15\% shows PTM BCC (blue), FCC-like (green) and unclassified atoms (white). Lower left, central cavity surface at 20\%, 3.3 \AA\ probe. Lower right, a \textbf{separate calibration crystal} shows the DXA screw line in green. Box outlines are shown at independent scales.
+
+Atomsk inserted a screw with $b=2.861348$ \AA\ along $Z=[111]$ in a BCC cell with $X=[1\bar10]$ and $Y=[11\bar2]$. Free transverse boundaries in DXA avoid imposing a periodic array of uncompensated screws. The recovered Burgers vector $(0.5,0.5,-0.5)$ in the indexed cubic basis belongs to $\frac12\langle111\rangle$. The periodic line measures 28.614 \AA\ versus 28.613 \AA\ along Z. This validates indexing of a long screw. Small surface loops at 300 K remain harder to resolve.
+
+\clearpage
+\section{Local strain, orientation and central cavity}
+\panel{.85}{local}{Local diagnostics with frame zero as reference. P95 denotes the 95th percentile. Rotation is measured among BCC atoms relative to the original cubic axes, modulo cubic symmetry.}
+OVITO fits a local deformation gradient within 4.8 \AA. The shear invariant includes uniform deviatoric deformation. The non-affine residual $D^2_{\min}$ includes thermal noise. For 3.5 nm its P95 rises from 2.18 \AA$^2$ at 1\% to 7.86 \AA$^2$ at 20\%. The dense case reaches 8.77 \AA$^2$, so elevated values alone do not localize a void source.
+
+For 3.5 nm at 20\%, changing the PTM cutoff from 0.08 to 0.10 to 0.14 changes BCC fractions from 18.83 to 28.94 to 30.16\%. Despite a high-angle tail, no indexed BCC sites at 10, 15, 18, 19 or 20\% pass a $5^\circ$ tolerance about a $60^\circ\langle111\rangle$ relation to the initial matrix in any case. This limited test excludes neither rotated parents nor transient twins. A coherent $\{112\}$ interface would also require evidence.
+\panel{.96}{probe}{Only the empty mesh region containing the instantaneous box center, normalized separately for each probe. This definition would lose a cavity moving away from the center.}
+\clearpage
+\input{reverse-review.tex}
+\input{progress.tex}

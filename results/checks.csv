@@ -1,0 +1,11 @@
+log,blocks,samples,last_step,warnings,finished
+bench1.log,1,2,80,0,1
+bench2.log,1,2,80,0,1
+bench3.log,1,2,80,0,1
+pilot0.log,3,519,5000,0,1
+pilot15.log,3,519,5000,0,1
+pilot25.log,3,519,5000,0,1
+pilot35.log,3,519,5000,0,1
+reverse0.log,5,1321,13000,0,1
+reverse35.log,5,1321,13000,0,1
+snapshot/full35.eq.1797414185.log,2,79,7600,0,0

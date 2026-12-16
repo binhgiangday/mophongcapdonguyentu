@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=22mm,a4paper,headheight=14pt]{geometry}
-\usepackage{graphicx,booktabs,amsmath,fancyvrb,fancyhdr,xcolor}
+\usepackage{graphicx,booktabs,amsmath,fvextra,fancyhdr,xcolor}
 \usepackage[hidelinks]{hyperref}
 \definecolor{ink}{HTML}{164962}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}TOPIC 06 \quad / \quad TANTALUM}
@@ -8,6 +8,7 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\panel}[3]{\begin{figure}[!ht]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
 \begin{document}
+\fvset{breaklines=true,breakanywhere=true}
 {\color{ink}\LARGE\bfseries Nanovoid size and tensile response of\par single-crystal BCC tantalum\par}
 \textbf{Full-size model preparation and accelerated four-case pilot}\par
 \input{abstract.tex}
@@ -60,6 +61,7 @@ Polyhedral template matching (PTM, RMSD cutoff 0.1) classified local neighborhoo
 \panel{.80}{pilot-structure}{PTM in the central slab. Blue indicates BCC and orange all other assignments. Purple segments, where detected, project DXA lines from the entire cell onto XZ. The middle row shows maximum total length or 15\% when no lines appear.}
 \input{defects.tex}
 \clearpage
+\input{review.tex}
 \input{discussion.tex}
 \begin{thebibliography}{9}\small
 \bibitem{ravelo} R. Ravelo et al., Shock-induced plasticity in tantalum single crystals, Phys. Rev. B \textbf{88}, 134101 (2013). \url{https://doi.org/10.1103/PhysRevB.88.134101}.
@@ -69,10 +71,11 @@ Polyhedral template matching (PTM, RMSD cutoff 0.1) classified local neighborhoo
 \bibitem{ovito} A. Stukowski, Visualization and analysis of atomistic simulation data with OVITO, Model. Simul. Mater. Sci. Eng. \textbf{18}, 015012 (2010).
 \bibitem{ptm} P. M. Larsen, S. Schmidt and J. Schi\o tz, Robust structural identification via polyhedral template matching, Model. Simul. Mater. Sci. Eng. \textbf{24}, 055007 (2016).
 \bibitem{dxa} A. Stukowski, V. V. Bulatov and A. Arsenlis, Automated identification and indexing of dislocations in crystal interfaces, Model. Simul. Mater. Sci. Eng. \textbf{20}, 085007 (2012).
+\bibitem{elastic} G. Simmons and H. Wang, Single Crystal Elastic Constants and Calculated Aggregate Properties, 2nd ed., MIT Press (1971), tantalum data.
 \end{thebibliography}
 \clearpage\appendix
 \section{Simulation commands and inputs}
-Run in \texttt{results/} with the repository environment. The full command is provided for subsequent production work. Only the pilot was executed beyond benchmarking. The eight compressed data inputs accompany the report.
+Run in \texttt{results/} with the repository environment. The full command is provided for subsequent production work. The pilot used the driver below. Production uses the separate checkpoint driver in Appendix C. The eight compressed data inputs accompany the report.
 \begin{Verbatim}[fontsize=\small]
 source ../activate.sh
 sha256sum -c SHA256SUMS
@@ -95,4 +98,7 @@ for n in 1 2 3; do
 done
 \end{Verbatim}
 \VerbatimInput[fontsize=\footnotesize]{bench.in}
+\clearpage
+\section{Checkpoint driver}
+\VerbatimInput[fontsize=\scriptsize]{production.sh}
 \end{document}

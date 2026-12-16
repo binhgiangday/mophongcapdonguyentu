@@ -7,3 +7,6 @@ report.aux
 report.out
 report.log
 full*.dump.gz
+/live/
+/scratch/
+__pycache__/
