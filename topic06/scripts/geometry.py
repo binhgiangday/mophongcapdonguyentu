@@ -15,7 +15,8 @@ def coordinates(path):
                 count = int(line.split()[0])
             if line.startswith("Atoms"):
                 break
-        return np.loadtxt(stream, usecols=(2, 3, 4), max_rows=count)
+        data_lines = (line for line in stream if line.strip())
+        return np.loadtxt(data_lines, usecols=(2, 3, 4), max_rows=count)
 
 
 def keys(positions, lattice, cells):
