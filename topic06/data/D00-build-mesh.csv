@@ -1,0 +1,5 @@
+case,seed,step,strain,source,probe_A,box_nm3,empty_regions,empty_total_nm3,central_nm3,region_status,center_fx,center_fy,center_fz,box_V_V0
+D00,84532,0,0.0,live/D00/build.data,2.8,2243.7080951685116,0,0.0,,dense control,0.5,0.5,0.5,
+D00,84532,0,0.0,live/D00/build.data,3.0,2243.7080951685116,0,0.0,,dense control,0.5,0.5,0.5,
+D00,84532,0,0.0,live/D00/build.data,3.3,2243.7080951685116,0,0.0,,dense control,0.5,0.5,0.5,1.0
+D00,84532,0,0.0,live/D00/build.data,3.5,2243.7080951685116,0,0.0,,dense control,0.5,0.5,0.5,
