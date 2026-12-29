@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+if [[ ${1:-} == setup ]]; then
+    exec bash "$root/../install.sh"
+fi
+source "$root/../activate.sh"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OVITO_THREAD_COUNT=1 MPLBACKEND=Agg
+plot_py=${PLOT_PY:-/usr/bin/python3}
+case "${1:-}" in
+    build|run|equilibrate) exec python "$root/scripts/md.py" "$@" ;;
+    resume)
+        if [[ ! -f "$root/live/D35/eq/done.json" && ! -f "$root/live/audit/archive-approved.json" ]]; then
+            python "$root/scripts/archive.py"
+        fi
+        exec python "$root/scripts/md.py" run D35 D00 D15 D25
+        ;;
+    restore) exec python "$root/scripts/archive.py" ;;
+    benchmark) exec python "$root/scripts/benchmark.py" ;;
+    checkpoint) exec python "$root/scripts/checkpoint.py" ;;
+    analyze) exec "$plot_py" "$root/scripts/analysis.py" ;;
+    micro) shift; exec python "$root/scripts/micro.py" "$@" ;;
+    figures) exec "$plot_py" "$root/scripts/figures.py" ;;
+    verify)
+        python "$root/tests/restart.py"
+        exec "$plot_py" "$root/tests/analysis.py"
+        ;;
+    report)
+        cd "$root/report"
+        pdflatex -halt-on-error -interaction=nonstopmode report.tex
+        exec pdflatex -halt-on-error -interaction=nonstopmode report.tex
+        ;;
+    *) printf '%s\n' 'Usage: topic06/task {setup|build|restore|benchmark|checkpoint|run|equilibrate|analyze|micro|figures|verify|report|resume}'; exit 2 ;;
+esac

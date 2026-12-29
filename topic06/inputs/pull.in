@@ -1,0 +1,17 @@
+units metal
+read_restart ${source}
+include ${inputs}/common.in
+if "${fresh} == 1" then "reset_timestep 0"
+variable strain equal lz/${L0}-1
+variable stress equal -pzz/10000
+compute virial all pressure NULL virial
+fix lat all npt temp 300 300 0.1 x 0 0 1 y 0 0 1 couple none
+fix pull all deform 1 z vel ${velocity} remap x
+compute s all stress/atom NULL virial
+thermo_style custom step atoms temp pxx pyy pzz pe ke etotal vol lx ly lz v_strain v_stress c_virial[3]
+thermo_modify flush yes lost error format float %.16g
+dump frames all custom/gz ${frame} frame.*.gz id type x y z c_s[3]
+dump_modify frames sort id first yes format float %.12g
+restart ${checkpoint} checkpoint.a checkpoint.b
+run ${target} upto
+write_restart end.tmp

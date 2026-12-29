@@ -1,0 +1,14 @@
+units metal
+atom_style atomic
+boundary p p p
+if "${fresh} == 1" then "read_data ${source}" else "read_restart ${source}"
+include ${inputs}/common.in
+if "${fresh} == 1" then &
+  "min_style cg" &
+  "minimize 0 1e-6 500 5000" &
+  "reset_timestep 0" &
+  "velocity all create 300 ${seed} mom yes"
+fix eq all npt temp 300 300 0.1 iso 0 0 1
+restart ${checkpoint} checkpoint.a checkpoint.b
+run ${target} upto
+write_restart end.tmp

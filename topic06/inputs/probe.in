@@ -1,0 +1,5 @@
+units metal
+read_restart ${source}
+include ${inputs}/common.in
+run 0
+write_dump all custom/gz ${output} id type x y z vx vy vz modify sort id format float %.16g
