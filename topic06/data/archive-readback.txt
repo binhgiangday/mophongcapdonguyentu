@@ -1,0 +1,20 @@
+2026-12-29T14:44:37Z
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+200000 100000
+8589934592
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.9G  208M  7.3G   3% /
+942c25865756363704e2063cf78e8050c95461e9
+Ta1_Ravelo_2013.eam.alloy: OK
+snapshot/eq.restart.gz: OK
+   Step        Atoms         Temp           Pxx            Pyy            Pzz           PotEng         KinEng         TotEng         Volume           Lx             Ly             Lz
+     29000      123173  300.5025160534382 184.8627830209606 146.606151181793 163.1226836694377 -992383.0266974706 4784.369847938911 -987598.6568495317 2248175.188092803 119.0228845443085 119.0228845443085 158.6971793924127
