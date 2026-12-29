@@ -105,7 +105,10 @@ def simulate(base, case, rank, eq_only=False):
         geometry = next(csv.DictReader(stream))
     n = int(geometry["N"])
     lock = (directory / "lock").open("w")
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"{case}: another production process holds {directory / 'lock'}") from None
     provenance = settings(rank) | {"build_sha256": digest(directory / "build.data")}
     marker = directory / "settings.json"
     if marker.exists() and json.loads(marker.read_text()) != provenance:

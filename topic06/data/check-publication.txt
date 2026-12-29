@@ -1,0 +1,10 @@
+2026-12-29T15:09:11Z
+$ python3 topic06/tests/verify_report.py
+PASS PDF text, page numbering, references and measured D35 initial void, 7 pages
+exit=0
+$ /usr/bin/python3 topic06/tests/analysis.py
+PASS mechanics, periodic geometry, cubic symmetry and available production tables
+exit=0
+Pages:           7
+Page size:       595.276 x 841.89 pts (A4)
+Rendered and inspected all seven pages (Poppler, 75 dpi).

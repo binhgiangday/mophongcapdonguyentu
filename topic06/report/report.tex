@@ -1,0 +1,159 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=14pt]{geometry}
+\usepackage{graphicx,booktabs,amsmath,fancyhdr,xcolor,microtype,float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193F58}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{ink}{TOPIC 06 \enspace / \enspace TANTALUM}}
+\fancyhead[R]{\ReportState}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\input{results-auto.tex}
+\graphicspath{{../figures/}}
+\newcommand{\statefigure}[4]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Nanovoid size, tensile strength, dislocation emission,\\ and void growth in single-crystal BCC tantalum}\\[5pt]
+{\large Full-size molecular dynamics progress report \quad \textbf{\ReportState}}
+\end{center}
+
+\section*{Abstract}
+Four periodic [001]-oriented BCC tantalum cells were built with void diameters of 0, 1.5, 2.5, and 3.5 nm. The recovered 3.5 nm cell reached the prescribed 30 ps isothermal-isobaric equilibration. Its subsequent production trajectory in this record reaches \DMaxStrain\% engineering strain, with a maximum sampled axial Cauchy stress of \DMaxStress\ GPa over the available interval. The initial central void measured \DZeroMesh\ nm$^3$ with a 3.3~\AA\ alpha-shape probe. The complete four-diameter comparison, onset of plasticity, and growth through 20\% require further simulation.
+
+\section{Introduction}
+A cavity in crystalline tantalum can modify the small-strain response, redistribute stress, and act as a source for plastic deformation. This study asks how cavity size changes apparent modulus, the first stress instability, and ultimate tensile strength. It also tests whether the first stress drop coincides with cavity growth beyond an affine control, emission of $a\langle111\rangle/2$ dislocations, or formation of a BCC twin band. In the fixed box used here, changing diameter also changes porosity and the spacing between adjacent cavity surfaces. Each model represents a periodic array of cavities.
+
+\section{Methods}
+\subsection{Geometry and loading}
+LAMMPS \cite{lammps} generated the BCC lattice with $a=3.304$~\AA\ and Cartesian axes parallel to [100], [010], and [001]. The $36\times36\times48$ cells measure $11.8944\times11.8944\times15.8592$ nm before relaxation. LAMMPS removed sites in a centered sphere for each porous specimen. Periodic coordinate sets were compared site by site with the archived models. Geometric porosity and the removed-site fraction are
+\begin{equation}
+ f_{\mathrm{geo}}=\frac{\pi D^3}{6V_{\mathrm{build}}},\qquad
+ f_{\mathrm{del}}=\frac{N_\mathrm{ref}-N}{N_\mathrm{ref}} .
+\end{equation}
+The potential is the NIST Ta1 implementation of Ravelo et al. \cite{ravelo,nist}, identified by its recorded SHA-256 digest. Fixed-cell conjugate-gradient energy minimization precedes Maxwell velocities at 300 K with seed 84532 and removal of center-of-mass momentum. Isotropic NPT equilibration uses 300 K, 0 bar and damping times of 0.1 ps and 1 ps. The timestep is 0.001 ps. Loading remaps solid positions along Z, thermostats at 300 K and barostats X and Y independently to 0 bar. The thermostat uses the default translational kinetic temperature. The axial length evolves at the constant velocity $L_{z0}\,10^{-3}$~ps$^{-1}$.
+\begin{equation}
+ \epsilon=\frac{L_z}{L_{z0}}-1,\qquad
+ \sigma_{zz}^{\mathrm{Cauchy}}\;(\mathrm{GPa})=-\frac{P_{zz}\;(\mathrm{bar})}{10^4}.
+\end{equation}
+
+\subsection{Diagnostics}
+An intercept-bearing least-squares fit is prescribed over 0.1--0.8\% strain with sensitivity windows of 0--0.5\% and 0.2--1.0\%. The offset line is shifted by 0.002 strain. Candidate first peaks use a centered 0.1 percentage-point moving average with prominence at least the greater of 0.10 GPa or five elastic residual standard deviations. The drop must persist over at least 0.1 percentage points. Yield requires corroborating plasticity evidence. The maximum recorded raw stress for a partial curve is reported as a sampled maximum. UTS requires the complete loading interval.
+
+OVITO \cite{ovito} computes regions using the periodic alpha shape (zero smoothing). The connected empty region containing the tracked cavity center defines the void volume. Center tracking uses its nearby surface vertices and tests whether the updated center remains inside the same region. A center outside the void or a surface spanning the periodic box is flagged. At future loading frames the comparison uses $V/V_0$, the box volume ratio, and an affine transformation of the initial frame evaluated with the same probe. The sensitivity set is 2.8, 3.0, 3.3 and 3.5~\AA.
+
+All-cell PTM preserves structure and orientation information before DXA with a BCC reference \cite{ptm,dxa}. The analysis distinguishes open segments, closed loops and lines that wind through periodic boundaries. Candidate twins are screened against the cubic symmetry equivalents of the 60$^\circ$ rotation about $\langle111\rangle$. Confirmation requires a spatially coherent band, compatible $\{112\}$ boundary and shear direction, and persistence across frames. Atomic shear and $D^2_\mathrm{min}$ can support that check.
+
+The local configurational stress is $S_{zz}/(10^4\Omega)$ in GPa with $S_{zz}$ from \texttt{stress/atom NULL virial} in bar\,\AA$^3$. This record uses $\Omega=a^3/2$ until the dense equilibrated reference is available. The global sum divided by cell volume is compared with $-P_{zz}^{\mathrm{virial}}$ without the kinetic term. Reference-cell radial shells of 4--6~\AA\ from the nominal cavity surface are divided into equator ($|\cos\theta|\leq0.30$) and poles ($|\cos\theta|\geq0.85$). Atoms at least 45\% of the transverse build length from the cavity center serve as the remote reference.
+
+\section{Validation}
+Both reference checksums matched. The recovered D35 checkpoint contained 123,173 atoms and mobile velocities at step 29,000. The archived CG minimization lowered the energy from $-997142.391$ to $-997169.240$ eV in 91 iterations. It stopped with zero line-search step and a final two-norm force of $8.70\times10^{-4}$ eV/\AA. The two-rank run restored fix \texttt{eq}'s Nos\'e--Hoover state. The recovered NPT trace through step 30,000 agrees with the archived trace at the printed precision, which provides an independent check before production pulling. At zero strain $L_{z0}=158.699433371013$~\AA. A separate 576-atom restart test exercised both production inputs. The continuous and interrupted NPT results matched within the test tolerances. At the loading boundary, force re-evaluation changed the printed pressure by up to 2.561 bar in this test. After 200 more steps the pressure differences were below 0.05 bar. The test also verified the exact engineering strain slope and configurational virial sum.
+
+\begin{table}[H]
+\centering
+\caption{D35 isotropic equilibration block means. Each block contains 50 samples spaced 0.1 ps apart.}
+\label{tab:npt}
+\begin{tabular}{rrrrrr}
+\toprule
+Block end (ps)&$T$ (K)&$P_{xx}$ (bar)&$P_{yy}$ (bar)&$P_{zz}$ (bar)&$L_z$ (\AA)\\\midrule
+\NPTTable \bottomrule
+\end{tabular}
+\end{table}
+
+\statefigure{0.88}{npt}{Equilibration sampled every 100 steps. The D35 record combines the archived prefix and overlapping verified restart continuation.}{fig:npt}
+
+\clearpage
+\section{Results}
+\subsection{State of the production series}
+\begin{table}[H]
+\centering
+\caption{Production coverage. A dash denotes unavailable production data. The last column gives the most recent loading checkpoint preserved and read back for this report.}
+\label{tab:runs}
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & Atoms & $f_\mathrm{geo}$ (\%) & $f_\mathrm{del}$ (\%) & NPT step & Last strain (\%) & Restart step\\
+\midrule
+\RunTable\bottomrule
+\end{tabular}
+\end{table}
+\statefigure{0.96}{build-xz}{Centered XZ slices from the four actual build configurations. The display precedes relaxation.}{fig:models}
+
+\begin{table}[H]
+\centering
+\caption{Available mechanical metrics. All stress and modulus entries are in GPa. $f_{\rm mesh}$ is measured after NPT. A dash indicates insufficient production data or evidence.}
+\label{tab:mech}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Case & $f_{\rm mesh}$ (\%) & $E_\mathrm{app}$ & $\sigma_y$ & $\sigma_{0.2}$ & First peak & Sampled max & UTS\\
+\midrule
+\MechTable\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Available tensile response}
+\statefigure{0.97}{loading}{Available production Cauchy stress and elastic-range view. The centered mean is visual guidance. The data tables retain the raw samples.}{fig:load}
+The sampled maximum in the available D35 interval is \DMaxStress\ GPa. Table~\ref{tab:fit} reports fits only for windows covered by production, including residual scatter and the intercept. The primary fit remains provisional pending inspection of material response and microstructure beyond the current strain range.
+\begin{table}[H]
+\centering
+\caption{Elastic fit sensitivity on available production samples.}
+\label{tab:fit}
+\begin{tabular}{lrrrrrr}\toprule
+Case & Window (\%) & Points & $E_\mathrm{app}$ (GPa) & Intercept (GPa) & $R^2$ & Residual SD (GPa)\\\midrule
+\FitTable\bottomrule
+\end{tabular}
+\end{table}
+\IfFileExists{../figures/fit-offset.pdf}{\statefigure{0.64}{fit-offset}{Apparent elastic fit and offset line. A proof stress requires a sustained crossing of the offset line.}{fig:fit}}{}
+
+\clearpage
+\subsection{Void and local response}
+The D35 zero-strain void has $V_0=\DZeroMesh$ nm$^3$ at the 3.3~\AA\ probe. Table~\ref{tab:probe} shows probe sensitivity. The maximum sampled ratio in the available \DAnalyzedFrames\ mesh frames through step \DLastFrame\ is \DMaxRatio. At zero applied strain, the 5~\AA\ shell estimates are \DEquator\ GPa in the equator, \DPoles\ GPa in the poles, and \DRemote\ GPa remotely. At the last analyzed frame, the corresponding equatorial and remote means are \DLatestEquator\ and \DLatestRemote\ GPa. The pre-load spatial difference is substantial compared with the change over this loading interval. The matching thermo/frame virial check passed for every analyzed production frame. The D00 build control showed \DBuildControl\ empty regions at all four probe radii. A thermally equilibrated D00 control remains pending. The D35 affine control at the last analyzed frame gives $V/V_0=\DLatestAffine$. The small differences over these frames provide no evidence of plastic void growth.
+\begin{table}[H]
+\centering
+\caption{D35 post-NPT center-connected mesh at step zero.}
+\label{tab:probe}
+\begin{tabular}{rrr}\toprule
+Probe (\AA)&$V_0$ (nm$^3$)&Empty regions\\\midrule
+\ProbeTable\bottomrule
+\end{tabular}
+\end{table}
+
+\IfFileExists{../figures/microstructure.pdf}{\statefigure{0.98}{microstructure}{Void ratio (solid), affine control (dashed), and box ratio (dotted). DXA total length is solid and the half-111 contribution is dashed. Mean virial stress uses solid for the equator, dashed for poles, and dotted for the remote region.}{fig:micro}}{}
+The maximum DXA length detected over the available D35 frames is \DHighestDXA\ nm. The largest number of Sigma3 orientation-screen candidates is \DHighestTwin. Event indices in Table~\ref{tab:event} are sampled steps. The spacing between position frames limits detection of short-lived defects and cannot establish causality.
+
+\begin{table}[H]
+\centering
+\caption{Frame-level event chronology. Dashes denote events that are unobserved or unconfirmed in available frames. A sampled volume maximum at the initial frame can mark the only available baseline.}
+\label{tab:event}
+\begin{tabular}{lrrrrrr}\toprule
+Case & Last frame & Before DXA & First DXA & First 111 loop & Twin & Max $V/V_0$\\\midrule
+\EventTable\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\IfFileExists{../figures/D35-slices-000000.pdf}{\statefigure{0.83}{D35-slices-000000}{D35 at the start of tensile loading. Blue marks BCC in the PTM panels and orange marks the remaining sites. DXA geometry is clipped to the same 5.2~\AA\ slabs. The stress estimate is shown at fixed color limits.}{fig:slice}}{}
+
+\section{Discussion}
+The continuum porosity and site deficit vary as expected for a sphere cut through a discrete lattice (Table~\ref{tab:runs}). The difference between these geometric measures and the D35 alpha-shape porosity (Table~\ref{tab:mech}) reflects their different definitions. The initial mesh lies along a surface constructed from atom centers. Initial local surface stresses also differ from the far-field mean before tensile strain is applied. The available loading record is suitable for early-response checks. It has insufficient strain coverage to establish a plastic instability or the dependence of strength on porosity.
+
+\section{Limitations}
+A single seed per diameter supports trajectory-level observations. Adjacent frames are temporally correlated. The strain rate of $10^9$ s$^{-1}$ and nanometer periodic ligaments can affect thermally activated nucleation, apparent onset stress, and defect interactions. The EAM model constrains elastic, surface, and defect energetics, and the Ravelo study considers shock loading rather than the tensile benchmark used here. Probe radius and thermal disorder affect inferred void boundaries and PTM classification. Frame cadence, length definition, and periodic image interactions limit inference about individual loops and twins.
+
+\section{Conclusions}
+The four production-scale geometries and the D35 equilibration pass the available geometry and restart checks. Tables~\ref{tab:runs}--\ref{tab:event} delimit the measured loading and atomistic observations. The changes of modulus, yield, and UTS across diameter, the event sequence, and growth at 20\% remain open.
+
+\begin{thebibliography}{9}\small
+\bibitem{ravelo} R. Ravelo et al., Shock-induced plasticity in tantalum single crystals, \emph{Phys. Rev. B} 88, 134101 (2013). \url{https://doi.org/10.1103/PhysRevB.88.134101}.
+\bibitem{nist} NIST Interatomic Potentials Repository, Ta1 implementation of Ravelo et al. Download URL and SHA-256 supplied in the repository.
+\bibitem{lammps} A. P. Thompson et al., LAMMPS, \emph{Comput. Phys. Commun.} 271, 108171 (2022). \url{https://doi.org/10.1016/j.cpc.2021.108171}.
+\bibitem{ovito} A. Stukowski, Visualization and analysis of atomistic simulation data with OVITO, \emph{Model. Simul. Mater. Sci. Eng.} 18, 015012 (2010). \url{https://doi.org/10.1088/0965-0393/18/1/015012}.
+\bibitem{ptm} P. M. Larsen, S. Schmidt, and J. Schi\o tz, Robust structural identification via polyhedral template matching, \emph{Model. Simul. Mater. Sci. Eng.} 24, 055007 (2016). \url{https://doi.org/10.1088/0965-0393/24/5/055007}.
+\bibitem{dxa} A. Stukowski, V. V. Bulatov, and A. Arsenlis, Automated identification and indexing of dislocations in crystal interfaces, \emph{Model. Simul. Mater. Sci. Eng.} 20, 085007 (2012). \url{https://doi.org/10.1088/0965-0393/20/8/085007}.
+\end{thebibliography}
+
+\appendix
+\section{Reproduction}
+Use LAMMPS 22 Jul 2025 Update 4 with MPICH 4.3.2, OVITO 3.17.2, and Python as specified in the environment record. From the repository root run \texttt{topic06/task build all} then \texttt{topic06/task resume}. Parse thermo with \texttt{topic06/task analyze}. Process production frames with \texttt{topic06/task micro D35}, then rerun analysis before generating figures and this report. Timestep, seed, and source segment are preserved in each table. The checkpoint digest ledger records readable binary states. All archived and current production quantities in this report trace to the raw production series or the full-size geometry.
+\end{document}

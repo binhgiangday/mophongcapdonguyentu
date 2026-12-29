@@ -1,0 +1,60 @@
+# Topic 06 · Mô phỏng kéo Ta BCC có nanovoid
+
+[Báo cáo tiếng Anh](report/report.pdf) · [Hướng dẫn học bằng tiếng Việt](HUONG_DAN_VI.md) · [Tiến độ](STATUS.md) · [Kiểm kê](AUDIT.md)
+
+Bốn ca D00, D15, D25 và D35 dùng cùng hộp 36×36×48 ô BCC và seed 84532. Nhánh này giữ riêng dữ liệu production trong `topic06/`. Thư mục `results/` là hồ sơ nguồn. Kết quả đã chạy được công bố theo độ dài quỹ đạo thực tại thời điểm xuất.
+
+## Thiết lập và chạy
+
+Chạy từ thư mục gốc repository trên Linux x86-64. Môi trường mặc định dùng bộ cài của repository và một Python vẽ riêng có NumPy, SciPy và Matplotlib. Nếu Python phân tích khác `/usr/bin/python3`, đặt `PLOT_PY` đến đúng executable. Dựng báo cáo cần pdfLaTeX và Poppler để kiểm tra PDF. Phiên bản và cấu hình CPU của lần thực thi nằm trong [environment.txt](data/environment.txt).
+
+```bash
+topic06/task setup                     # khi chưa có môi trường repo
+topic06/task build all
+topic06/task benchmark                # chạy khi không có MD khác dùng CPU
+topic06/task verify
+topic06/task resume                    # hàng đợi D35, D00, D15, D25
+```
+
+Chạy riêng một ca với `topic06/task run D15`. Chạy riêng NPT với `topic06/task equilibrate D15`. Khi khởi chạy nhánh mới, `resume` tự phục hồi restart NPT D35 từ hồ sơ Git nếu thiếu trạng thái cục bộ, kiểm tra dữ liệu rồi tiếp tục. Mặc định stage đã có `done.json` được bỏ qua. Mỗi ca được khóa riêng. Trong một lần chạy chỉ mở một hàng đợi trên máy hai CPU.
+
+Trong lúc chạy, `topic06/task checkpoint` xác nhận lại restart nhị phân, chụp bản cục bộ theo bước và xuất SHA-256. Chạy lại `topic06/task resume` khi tiến trình cũ đã dừng. Nếu hàng đợi còn giữ khóa, xem tiến độ qua log thay vì mở thêm tiến trình MD. Driver kiểm tra checksum cấu hình/thế/input trước khi dùng thư mục run cũ. Giữ cả thư mục run để khôi phục các log và dump đi cùng restart. Từ checkout Git mới có thể tái tạo D35 từ checkpoint NPT 29.000 của kho cũ. Các checkpoint production mới nằm trong `topic06/live/` và phụ thuộc vào việc thư mục Cloud còn truy cập được.
+
+Nếu đã tải gói cục bộ `D35-resume-8000.tar.gz`, giải nén ở thư mục gốc của một checkout mới trên nhánh này rồi gọi `topic06/task resume`. Gói chứa config trạng thái của run, log, frame tính đến bước 8.000 và hai restart đã kiểm tra. Chỉ giải nén vào checkout mà `topic06/live/D35` còn trống. SHA-256 của gói nằm trong bản ghi kiểm tra bàn giao.
+
+## Hậu xử lý
+
+```bash
+topic06/task analyze
+topic06/task micro D35 --through 6000
+topic06/task micro D35 --append --through 8000
+topic06/task analyze
+topic06/task figures
+topic06/task report
+```
+
+`--through` giới hạn bước cần phân tích. `--append` dùng đường dẫn gốc của frame và tâm từ lô trước. Sau khi D00 đã cân bằng, chạy lại phân tích vi cấu trúc đầy đủ để đồng nhất thể tích nguyên tử chuẩn. Có thể dùng `topic06/task micro D00 D15 D25 D35 --built` để kiểm tra mesh trên mô hình dựng, với bảng riêng `*-build-mesh.csv`. Khi đủ dữ liệu, dùng `topic06/task micro D00 D15 D25 D35` cho các quỹ đạo sau NPT. Giữ nguyên `live/panels/` để tạo lại các lát cắt.
+
+Khi đã lưu restart bước 4000 của D35, `topic06/task replay D35 4000 4100` đọc trạng thái này và xuất frame mỗi 100 bước trong `topic06/live/replays/`. Replay được quản lý độc lập. Cần đối chiếu thermo và vị trí với đoạn gốc trước khi diễn giải sự kiện.
+
+## Dữ liệu và truy xuất
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `config.json`, `inputs/` | Thông số chung và input LAMMPS theo giai đoạn |
+| `live/D*/geometry.csv`, `data/geometry.csv` | Thành phần hộp, số site, phần rỗng, checksum mô hình |
+| `live/D*/eq/part-*/md.log` | CG, NPT, bảng thermo từ LAMMPS |
+| `live/D*/pull/part-*/` | Log kéo, cận hộp, dump vị trí và virial, restart luân phiên |
+| `data/*-eq.csv`, `data/*-pull.csv` | Thermo thô, đã đối chiếu bước và bên ghi tại biên restart |
+| `data/*-smoothed.csv`, `data/mechanics.csv` | Đường làm trơn và chỉ tiêu có dữ liệu hợp lệ |
+| `data/npt-blocks.csv`, `data/lateral-blocks.csv` | Trung bình và độ lệch chuẩn khối 5 ps |
+| `data/*-mesh.csv`, `data/void-growth.csv` | Vùng trống, probe, thể tích chuẩn và đối chứng affine |
+| `data/*-ptm.csv`, `data/*-dxa.csv`, `data/*-lines.csv` | Đếm cấu trúc PTM, độ dài DXA, họ Burgers và hình học đường |
+| `data/*-region-stress.csv`, `data/*-twin-screen.csv` | Trung bình và phân vị ứng suất, sàng lọc định hướng |
+| `data/events.csv`, `manifest.json` | Các mốc quan sát, khoảng phân giải và trạng thái từng stage |
+| `data/validated-checkpoints.csv` | Step, SHA-256, đường dẫn tương đối với `topic06/` và lệnh tiếp tục |
+| `figures/`, `report/`, `tests/` | Hình và PDF, bản nguồn LaTeX, kiểm thử |
+
+`step` là bước của từng stage, `time_ps=step×0,001`. Các hậu tố `_A`, `_A3`, `_nm`, `_nm3`, `_K`, `_bar`, `_GPa`, `_eV` và `_pct` chỉ đơn vị. `strain`, `f_geo`, `f_del`, `f_mesh` là tỷ phần. Số đếm nguyên tử và trường trạng thái đi cùng đại lượng. Ô trống chỉ số chưa đo được, thiếu đối chứng, thiếu độ che phủ hoặc chưa xác nhận cơ chế. Đường dẫn `live/` tính từ `topic06/`. Nguồn `results/prod35-eq.csv` tính từ gốc repository.
+
+Kết quả kiểm thử nằm trong `data/check-*.txt`. Báo cáo lấy bảng tự động từ CSV qua `scripts/summarize.py`.

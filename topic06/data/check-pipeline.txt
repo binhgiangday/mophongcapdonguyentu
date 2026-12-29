@@ -1,0 +1,15 @@
+2026-12-29T15:02:00Z
+$ bash -n topic06/task
+exit=0
+$ topic06/task verify
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/build build.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/eq_continuous eq.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/eq_first eq.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/eq_resume eq.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/pull_continuous pull.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/pull_first pull.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpk5znadfo/pull_resume pull.in
+Boundary re-evaluation max pressure difference (bar): 2.560535799730303
+PASS NPT and loading restart; N=576; final strain=0.000300000; virial sum/V=7236.015437194 bar
+PASS mechanics, periodic geometry, cubic symmetry and available production tables
+exit=0

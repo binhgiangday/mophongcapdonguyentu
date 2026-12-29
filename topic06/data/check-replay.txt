@@ -1,0 +1,4 @@
+4000 max |delta pressure| (bar) 2.4805123800706497 |delta strain| 0.0
+4100 max |delta pressure| (bar) 0.030255923898170778 |delta strain| 0.0
+PASS replay D35 from step 4000 to 4100 and compare with original production
+replay comparison exit=0

@@ -1,0 +1,7 @@
+Archive restore
+/workspace/mophongcapdonguyentu/topic06/live/audit probe.in
+Verified D35 archive at step 29000: /workspace/mophongcapdonguyentu/topic06/live/audit/archive.restart
+Restore command exit=0
+Lock check
+D35: another production process holds /workspace/mophongcapdonguyentu/topic06/live/D35/lock
+Resume with active production exit=1 (expected lock refusal)

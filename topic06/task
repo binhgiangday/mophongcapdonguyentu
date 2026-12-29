@@ -20,15 +20,17 @@ case "${1:-}" in
     checkpoint) exec python "$root/scripts/checkpoint.py" ;;
     analyze) exec "$plot_py" "$root/scripts/analysis.py" ;;
     micro) shift; exec python "$root/scripts/micro.py" "$@" ;;
+    replay) shift; exec python "$root/scripts/replay.py" "$@" ;;
     figures) exec "$plot_py" "$root/scripts/figures.py" ;;
     verify)
         python "$root/tests/restart.py"
         exec "$plot_py" "$root/tests/analysis.py"
         ;;
     report)
+        "$plot_py" "$root/scripts/summarize.py"
         cd "$root/report"
         pdflatex -halt-on-error -interaction=nonstopmode report.tex
         exec pdflatex -halt-on-error -interaction=nonstopmode report.tex
         ;;
-    *) printf '%s\n' 'Usage: topic06/task {setup|build|restore|benchmark|checkpoint|run|equilibrate|analyze|micro|figures|verify|report|resume}'; exit 2 ;;
+    *) printf '%s\n' 'Usage: topic06/task {setup|build|restore|benchmark|checkpoint|run|equilibrate|analyze|micro|replay|figures|verify|report|resume}'; exit 2 ;;
 esac
