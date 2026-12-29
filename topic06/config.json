@@ -1,0 +1,11 @@
+{
+  "lattice_A": 3.304,
+  "cells": [36, 36, 48],
+  "seed": 84532,
+  "dt_ps": 0.001,
+  "eq_steps": 30000,
+  "pull_steps": 200000,
+  "engineering_rate_ps^-1": 0.001,
+  "cases": {"D00": 0, "D15": 7.5, "D25": 12.5, "D35": 17.5},
+  "potential_sha256": "d3be7e5aca3d0a11d7bb7f68d3464f9aa31d9ea85c264490349ff1bb1c2526d5"
+}

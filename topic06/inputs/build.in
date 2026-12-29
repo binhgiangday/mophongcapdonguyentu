@@ -1,0 +1,16 @@
+units metal
+atom_style atomic
+boundary p p p
+lattice bcc ${a}
+region crystal block 0 ${nx} 0 ${ny} 0 ${nz} units lattice
+create_box 1 crystal
+create_atoms 1 box
+mass 1 180.94788
+write_data intact.data nocoeff
+variable cx equal (xlo+xhi)/2
+variable cy equal (ylo+yhi)/2
+variable cz equal (zlo+zhi)/2
+if "${radius} > 0" then &
+  "region cavity sphere ${cx} ${cy} ${cz} ${radius} units box" &
+  "delete_atoms region cavity"
+write_data build.data nocoeff
