@@ -1,6 +1,7 @@
 """Collate frame-resolved observations and generate the report's LaTeX tables."""
 import json
 
+from evidence import readiness
 from series import CASES, DATA, ROOT, read_csv, save_csv
 
 
@@ -23,7 +24,7 @@ def main():
     checkpoints = {(r["case"], r["stage"]): r for r in rows("validated-checkpoints")}
     milestones = {(r["case"],r["stage"]):r for r in manifest}
     doc, events, growth = [], [], []
-    doc.append(macro("ReportState", "COMPLETE" if all(r["completed_step"] for r in manifest) else "INCOMPLETE"))
+
     table, mech_table, probe_table, event_table = [], [], [], []
     for case in CASES:
         r=summaries[case]
@@ -115,6 +116,9 @@ def main():
     doc.extend([macro("RunTable","\n".join(table)),macro("MechTable","\n".join(mech_table)),
                 macro("ProbeTable","\n".join(probe_table)),macro("NPTTable","\n".join(npt_table)),
                 macro("EventTable","\n".join(event_table)),macro("FitTable","\n".join(fit_table))])
+    missing = readiness(manifest)
+    (ROOT/"report"/"pending.json").write_text(json.dumps(missing, indent=2)+"\n")
+    doc.insert(0,macro("ReportState","INCOMPLETE" if missing else "COMPLETE"))
     (ROOT/"report"/"results-auto.tex").write_text("\n".join(doc)+"\n")
 
 

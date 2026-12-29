@@ -6,12 +6,15 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT/"scripts"))
+from evidence import readiness
 REPORT = ROOT/"report"
 PDF = REPORT/"report.pdf"
 text = subprocess.check_output(["pdftotext", "-layout", str(PDF), "-"], text=True)
 log = (REPORT/"report.log").read_text()
 manifest=json.loads((ROOT/"manifest.json").read_text())
-expected="COMPLETE" if all(row["completed_step"] for row in manifest) else "INCOMPLETE"
+expected="INCOMPLETE" if readiness(manifest) else "COMPLETE"
 assert f"progress report     {expected}" in text or expected in text.splitlines()[0]
 assert all(key in text for key in ("Abstract", "Introduction", "Methods", "Validation",
                                    "Results", "Discussion", "Limitations", "Conclusions",

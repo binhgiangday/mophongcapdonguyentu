@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
+from evidence import assess, readiness
 from analysis import elastic, first_peak, offset, smoothing
 from series import CASES, DATA, read_csv
 from twins import cubic_group, rotation
@@ -30,6 +31,23 @@ def test_mechanics():
     np.testing.assert_allclose(np.linalg.det(cubic_group()),1)
     matrix=rotation(np.array([1,1,1]),60)
     np.testing.assert_allclose(matrix.T@matrix,np.eye(3),atol=1e-14)
+
+
+def test_evidence():
+    peak = dict(first_peak_strain=0.101,first_peak_GPa=7.2)
+    dxa = [dict(step=step,total_nm=length,half111_nm=length)
+           for step,length in [(100000,0),(102000,2),(104000,3)]]
+    assert "yield_GPa" not in assess({},dxa)
+    assert "yield_GPa" not in assess(peak,dxa[:2])
+    assert "yield_GPa" not in assess(peak,[dxa[0],dxa[1],dict(dxa[2],half111_nm=0)])
+    assert assess(peak,dxa)["yield_GPa"]==7.2
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        stages = [dict(stage=stage,completed_step=step) for _ in range(4)
+                  for stage,step in [("eq",30000),("pull",200000)]]
+        gaps=readiness(stages,Path(folder))
+        assert "D35 dxa coverage" in gaps and "loading" in gaps
+        assert "final four-case manuscript and interpretation" in gaps
 
 
 def test_production_tables():
@@ -71,6 +89,7 @@ def test_production_tables():
 
 
 if __name__ == "__main__":
+    test_evidence()
     test_mechanics()
     test_production_tables()
     print("PASS mechanics, periodic geometry, cubic symmetry and available production tables")

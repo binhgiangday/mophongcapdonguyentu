@@ -4,6 +4,7 @@ import json
 import numpy as np
 from scipy.signal import find_peaks
 
+from evidence import corroborate
 from series import CASES, DATA, EQ, LIVE, PULL, ROOT, check_series, read_csv, save_csv, stages
 
 FIT_WINDOWS = ((0.001, 0.008), (0, 0.005), (0.002, 0.01))
@@ -207,6 +208,7 @@ def main():
                         if crossing:
                             summary |= dict(offset_strain=crossing[0],offset_GPa=crossing[1])
                 fits.append(fit_record)
+        summary.update(corroborate(summary,frames))
         summaries.append(summary)
     control = summaries[0]
     for row in summaries:

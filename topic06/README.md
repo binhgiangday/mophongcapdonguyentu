@@ -58,3 +58,9 @@ Khi đã lưu restart bước 4000 của D35, `topic06/task replay D35 4000 4100
 `step` là bước của từng stage, `time_ps=step×0,001`. Các hậu tố `_A`, `_A3`, `_nm`, `_nm3`, `_K`, `_bar`, `_GPa`, `_eV` và `_pct` chỉ đơn vị. `strain`, `f_geo`, `f_del`, `f_mesh` là tỷ phần. Số đếm nguyên tử và trường trạng thái đi cùng đại lượng. Ô trống chỉ số chưa đo được, thiếu đối chứng, thiếu độ che phủ hoặc chưa xác nhận cơ chế. Đường dẫn `live/` tính từ `topic06/`. Nguồn `results/prod35-eq.csv` tính từ gốc repository.
 
 Kết quả kiểm thử nằm trong `data/check-*.txt`. Báo cáo lấy bảng tự động từ CSV qua `scripts/summarize.py`.
+
+## Bàn giao qua nhiều phiên
+
+Khi đã có dữ liệu thật, chạy `topic06/task checkpoint` rồi `topic06/task bundle D35`. Gói TAR trong `topic06/live/` có tên theo stage và bước, kèm SHA-256. Công cụ cắt log theo mốc restart, kiểm tra lịch dump, giải nén thử, đọc lại từng restart đã chọn và đếm nguyên tử từng frame. Dùng `sha256sum -c` với tệp checksum trong thư mục chứa gói. Giải nén từ gốc một checkout mới bằng `tar -xf` với tên gói. Với cùng phiên bản phần mềm, `topic06/task resume` sẽ dùng checkpoint đã lưu. Gói của một ca chỉ chứa dữ liệu ca đó. Lưu các gói và mã nguồn cùng nhau.
+
+Để ghi nhận ứng suất chảy vận hành, đỉnh phải có sụt bền theo ngưỡng đã định. Trong cửa sổ quanh đỉnh, yêu cầu một frame trước đỉnh sạch DXA và hai frame liên tiếp từ đỉnh trở đi đều có đường họ a/2⟨111⟩, cách nhau tối đa 2.000 bước. Bảng mechanics ghi ba bước bằng chứng. Trường hợp còn lại giữ ô chảy trống kèm lý do. Phép đo này chỉ xác nhận sự kết hợp giữa đỉnh và khởi phát hoạt động lệch mạng trong độ phân giải hiện có. Phát vòng từ lỗ cần kiểm chứng hình học đường riêng. Danh mục thiếu để hoàn tất báo cáo nằm ở `report/pending.json`.

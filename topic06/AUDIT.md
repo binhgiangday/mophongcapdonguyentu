@@ -12,3 +12,7 @@
 - Kiểm thử 576 nguyên tử phát hiện sai khác lực ở đúng điểm nối khi fix deform tái tạo lực. Sai khác áp suất lớn nhất tại điểm nối là 2,561 bar và sau 200 bước nhỏ hơn 0,05 bar. Replay của D35 từ bước 4.000 tới 4.100 xác nhận cùng biến dạng và sai khác áp suất cực đại 0,0303 bar tại điểm cuối.
 - Bản dựng D00 không tạo vùng rỗng ở cả bốn probe trong phép kiểm tra trước NPT. Các số đo D35 sau NPT xác nhận một vùng rỗng trung tâm phân giải được. Bản dựng D00 và frame sau NPT D35 mang nhãn nguồn khác nhau trong CSV.
 - Đổi phép thế biểu thức vận tốc kéo từ nội suy trực tiếp trong LAMMPS sang số đã tính ở driver sau khi kiểm thử phát hiện lỗi cú pháp. Sửa hậu xử lý nối thêm frame để lưu riêng đường dẫn tham chiếu bước 0. Bản kiểm thử và bảng công bố dùng các bản sửa.
+
+## Nối lượt kéo từ bước 72.000
+
+Trước khi nối, các PID MPI cũ ở trạng thái zombie, khóa D35 tự do, log dừng tại 72.900 và checkpoint đọc được gần nhất ở 72.000. Hai bản ghi biên có cùng ID, type, tọa độ, nhiệt độ, động năng và hộp. Cả hai fix lat và pull được LAMMPS phục hồi. Sau khi dựng lại lực, chênh lệch Pzz là 1,707 bar và thế năng tăng 0,084898 eV trong toàn hộp. Với một bước biến dạng dọc, công virial ước tính từ |Pzz,virial| V × 10⁻⁶ / [(1+ε) × 1.602.176,634] là 0,0849 eV. Mã kiểm tra năng lượng biên dùng 1,1 lần độ lớn công này cộng 10⁻⁷ eV mỗi nguyên tử. Giới hạn áp suất 5 bar và kiểm tra tọa độ vẫn áp dụng. Dữ liệu từ biên trở đi dùng đoạn mới. Đuôi 900 bước cũ nằm riêng trong log gốc.

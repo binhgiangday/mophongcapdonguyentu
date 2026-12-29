@@ -64,6 +64,10 @@ def stages(case, stage):
                 tolerance = np.full(len(fields), 1e-7)
                 tolerance[[3, 4, 5]] = 5 if stage == "pull" else 1e-4
                 if stage == "pull":
+                    # fix deform remaps after force evaluation. At restart the
+                    # potential energy shifts by roughly one step of axial work.
+                    work_eV = abs(earlier[15])*earlier[9]*1e-6/((1+earlier[13])*1.602176634e6)
+                    tolerance[[6,8]] = 1.1*work_eV + 1e-7*earlier[1]
                     tolerance[[14, 15]] = [0.0005, 5]
                 if np.any(abs(earlier-sample) > tolerance + 1e-9*abs(sample)):
                     raise ValueError(f"Conflicting restart data at {folder}, step {step}")
