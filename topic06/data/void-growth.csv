@@ -2,4 +2,4 @@ case,seed,status,V0_nm3,max_V_V0,step_max,V_V0_at_20pct
 D00,84532,missing production frames,,,,
 D15,84532,missing production frames,,,,
 D25,84532,missing production frames,,,,
-D35,84532,sampled,26.295377994199555,1.0365901673666935,70000,
+D35,84532,sampled,26.295377994199555,1.088686771365391,108000,
