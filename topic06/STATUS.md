@@ -1,18 +1,23 @@
-# Tiến độ Topic 06
+# Tiến độ Topic 06 • INCOMPLETE
 
-**INCOMPLETE.** Seed 84532, hộp 36×36×48 BCC. Mỗi ca yêu cầu 30.000 bước NPT và 200.000 bước kéo. Dữ liệu đã được chụp và xuất đến mốc dưới đây.
+Seed 84532, Ta1 Ravelo, 36×36×48 BCC, 300 K và 1 fs. Mỗi mẫu cần 30.000 bước NPT và 200.000 bước kéo.
 
-| Ca | N | Bước NPT đã xác nhận | Kéo thực trong bảng | Đã phân tích |
-|---|---:|---:|---:|---|
-| D00 | 124.416 | 0 | 0% | Hình học, mesh đối chứng trên cấu hình dựng |
-| D15 | 124.303 | 0 | 0% | Hình học |
-| D25 | 123.957 | 0 | 0% | Hình học |
-| D35 | 123.173 | 30.000 | 1.01% | NPT, thermo kéo, fit đàn hồi, mesh/PTM/DXA/virial đến bước 8000 |
+| Ca | N | NPT | Bước kéo trong CSV | Biến dạng | Checkpoint kéo đã đọc | Phân tích |
+|---|---:|---:|---:|---:|---:|---|
+| D35 | 123.173 | 30.000 | 108700 | 10.87% | 108000 | 38 frame đến bước 74000 |
+| D00 | 124.416 | 0 | 0 | 0% | — | Hình học và mesh trước NPT |
+| D15 | 124.303 | 0 | 0 | 0% | — | Hình học |
+| D25 | 123.957 | 0 | 0 | 0% | — | Hình học |
 
-- **M0–M1.** Hoàn tất kiểm kê, đối chiếu thế và checkpoint cũ, xác nhận các mô hình. Bốn tập tọa độ trùng với các tập site đã tạo trước đó qua phép quy về hộp tuần hoàn. Benchmark mới đạt 10,43 bước/giây với một rank và 14,96 bước/giây với hai rank trên D00.
-- **M2.** Khôi phục D35 từ bước NPT 29.000 và hoàn tất cân bằng. Hàng đợi chạy theo thứ tự D35, D00, D15, D25. Phần kéo xuất đến bước 10100. Checkpoint đọc lại mới nhất của bản chụp là bước 10000. Xem [bảng checksum](data/validated-checkpoints.csv).
-- **M3.** Fit chính D35 trên 0,1–0,8% cho 122.158 GPa với 71 mẫu và R² = 0.9935. Còn thiếu đường kéo đầy đủ, kiểm chứng chảy, UTS và so sánh theo độ rỗng.
-- **M4.** D35 có V₀ = 26.295 nm³ ở probe 3,3 Å. DXA và sàng lọc định hướng trong 5 frame chưa phát hiện đường lệch mạng hay ứng viên song tinh. Còn thiếu chuỗi qua mất ổn định, đối chứng D00 sau cân bằng và loạt mesh của D15/D25.
-- **M5.** Báo cáo tiến độ tiếng Anh và hướng dẫn tiếng Việt đã có. Đã kiểm tra restart NPT và kéo, replay D35 bước 4000–4100, bảng/hình, checksum và PDF. Kết luận về độ bền, cơ chế và tăng trưởng ở 20% còn mở.
+## Phục hồi và thực thi
 
-Khoảng 16–19 giờ MD còn lại theo benchmark, cộng thời gian ghi dump và phân tích. Một frame D35 khoảng 3,6 MB nén. Dung lượng ước tính cho chuỗi frame production khoảng 1,5 GB. Tệp nặng nằm trong `topic06/live/`. Gói cục bộ `D35-resume-8000.tar.gz` đã được giải nén và đọc lại bằng LAMMPS. Tệp Git chỉ lưu bảng, hình, báo cáo, mã và dấu kiểm chứng. Khi tiến trình cũ dừng, chạy `topic06/task resume` từ gốc repository.
+Lần đầu log cũ dừng ở 72.900 và restart ở 72.000. Lần kế tiếp log dừng ở 108.500 và restart ở 108.000. Hai lần nối phục hồi fix lat và pull, giữ Lz0 = 158,699433371013 Å và tính lại lần lượt 900 và 500 bước. Chuỗi hợp nhất có thêm 35800 bước so với log ban đầu, trong đó 200 bước sau lần khởi động lại gần nhất.
+
+Dùng lệnh `topic06/task resume` sau khi kiểm tra khóa, PID và tiến độ từng ca. Gói `D35-pull-resume-108000.tar` trong thư mục live có [checksum](data/recovery.sha256). Gói được giải nén thử và kiểm tra với LAMMPS. Dữ liệu nặng phụ thuộc vào ổ Cloud. Git lưu các bảng và mã. Xem [README](README.md) về cách phục hồi.
+
+## Kết quả hiện có
+
+- M0–M1 đã kiểm tra bốn mô hình và SHA-256. M2 đang thực hiện theo thứ tự D35 → D00 → D15 → D25.
+- M3 có E_app = 122.158 GPa ở 0,1–0,8%. Cực đại lấy mẫu 6.7529 GPa tại 10.23%. Xem [cơ tính](data/mechanics.csv) để phân biệt đỉnh, chảy và UTS.
+- M4 có V/V₀ = 1.0361932331284223 tại bước 74000 so với affine 1.0087233599177883. Tổng chiều dài DXA lớn nhất trong các frame đã đo là 0.000 nm. [Bảng sự kiện](data/events.csv) và [các mục còn thiếu](report/pending.json) ghi giới hạn của bản xuất.
+- M5 đã có [báo cáo tiến độ](report/report.pdf) và [hướng dẫn tiếng Việt](HUONG_DAN_VI.md). Cần hoàn tất bốn đường kéo và kiểm chứng cơ chế để kết luận theo độ rỗng.

@@ -54,7 +54,7 @@ def main():
             if abs(float(far["mean_GPa"])) >= 0.5:
                 a["K"]=float(a["mean_GPa"])/float(far["mean_GPa"])
         save_csv(DATA/f"{case}-K.csv",(a for a in region_stress if "K" in a),
-                 list(region_stress[0])+["K"] if region_stress else ["case","step","K"])
+                 list(dict.fromkeys([*region_stress[0],"K"])) if region_stress else ["case","step","K"])
         events.append(dict(case=case,seed=r["seed"],status=status,analyzed_frames=len(mesh),
                            first_peak_step=round(float(r["first_peak_strain"])*1e6)
                                if r["first_peak_strain"] else None,
@@ -83,6 +83,11 @@ def main():
             control=rows("D00-build-mesh")
             doc.extend([macro("DMaxStrain",end_strain),
                         macro("DMaxStress",number(r["sampled_max_GPa"])),
+                        macro("DMaxAt",number(r["sampled_max_strain"],2,100)),
+                        macro("DLastRatio",number(mesh[-1].get("V_V0"),5) if mesh else "--"),
+                        macro("DLastBox",number(mesh[-1].get("box_V_V0"),5) if mesh else "--"),
+                        macro("DLastK",number(late_zones.get("equator",{}).get("K"))),
+                        macro("DPeakStatus",r["yield_status"]),
                         macro("DZeroMesh",number(value)),
                         macro("DAnalyzedFrames",str(len(mesh))),
                         macro("DLastFrame",mesh[-1]["step"] if mesh else "--"),
@@ -97,6 +102,9 @@ def main():
                         macro("DHighestDXA",number(max((float(a["total_nm"]) for a in dxa),default=None))),
                         macro("DHighestTwin",str(max((int(a["candidate_atoms"] or 0) for a in twin),default=0)))])
         last_mesh=mesh[-1]["step"] if mesh else "--"
+        if not dxa:
+            event_table.append(case + r" & \multicolumn{6}{c}{Awaiting production frame analysis} \\")
+            continue
         event_table.append(" & ".join([case,last_mesh,str(first_before) if first_before is not None else "--",
                            first_line["step"] if first_line else "--",
                            first_loop["step"] if first_loop else "--", "--",

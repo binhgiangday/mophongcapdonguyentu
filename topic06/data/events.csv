@@ -2,4 +2,4 @@ case,seed,status,analyzed_frames,first_peak_step,first_nonzero_DXA_step,previous
 D00,84532,missing production frames,0,,,,,,
 D15,84532,missing production frames,0,,,,,,
 D25,84532,missing production frames,0,,,,,,
-D35,84532,sampled,5,,,,,,6000
+D35,84532,sampled,38,,,,,,70000
