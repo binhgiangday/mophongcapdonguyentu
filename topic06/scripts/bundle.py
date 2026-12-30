@@ -62,12 +62,16 @@ def pack(case):
         if last["stage"]=="pull":
             panels=LIVE/"panels"/case
             sources.extend(p for p in panels.glob("*.npz") if int(p.stem)<=step)
-            if case=="D35":
-                for t in (100000,108000,112000):
-                    for anchor in (base/"pull").glob(f"part-*/checkpoint.preserved.{t}"):
-                        if t<step and anchor not in sources:
-                            assert inspect(anchor,n,2)[0]==t
-                            sources.append(anchor)
+            # Preserve the actual production anchors for all diagnostic replays.
+            anchors={100000,108000,112000} if case=="D35" else set()
+            for replay in (LIVE/"replays"/case).glob("*-*"):
+                if replay.is_dir() and replay.name.split("-")[0].isdigit():
+                    anchors.add(int(replay.name.split("-")[0]))
+            for t in sorted(anchors):
+                for anchor in (base/"pull").glob(f"part-*/checkpoint.preserved.{t}"):
+                    if t<step and anchor not in sources:
+                        assert inspect(anchor,n,2)[0]==t
+                        sources.append(anchor)
         for path in sources:
             archive.add(path,arcname=str(path.relative_to(ROOT.parent)),recursive=False)
     with tempfile.TemporaryDirectory(dir=LIVE) as directory:

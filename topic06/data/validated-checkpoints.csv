@@ -1,5 +1,5 @@
 case,seed,stage,step,restart,sha256,bytes,resume
 D00,84532,eq,30000,live/D00/eq/part-000000/end.restart,9f1db1812494c7ee2525fade3fccb3160225234cd742888aefbe6e61b5836b9a,10949786,topic06/task run D00
-D00,84532,pull,54000,live/D00/pull/part-000000/checkpoint.preserved.54000,74f264d59974f8070e69a6f1ddea15a47cac4d6e5eaac7be6c934c66734c4177,10951491,topic06/task run D00
+D00,84532,pull,138000,live/D00/pull/part-000000/checkpoint.preserved.138000,34e60589e48093ed8c8c40d4571a56aff9148dc42a26480a9f47d65b4b151b07,10951491,topic06/task run D00
 D35,84532,eq,30000,live/D35/eq/part-000000/end.restart,76f63398f0f84f05a3ae26b3389885d8698e51dbb573f96ea3c1652e4b1346a2,10840402,topic06/task run D35
 D35,84532,pull,200000,live/D35/pull/part-000002/end.restart,bf8a47042a54b7b17c7772b9ac145543b0033ba37067bf3cfe57d1baed7724c9,10842107,topic06/task run D35
