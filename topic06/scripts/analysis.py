@@ -222,13 +222,32 @@ def main():
                             summary |= dict(offset_strain=crossing[0],offset_GPa=crossing[1])
                 fits.append(fit_record)
         summary.update(corroborate(summary,frames))
+        if "E_GPa" in summary:
+            # Check both structural screens only within the fitted interval.
+            for kind, key in (("dxa","total_nm"),("twin-screen","candidate_atoms")):
+                file = DATA/f"{case}-{kind}.csv"
+                if not file.exists():
+                    break
+                screened={int(r["step"]):float(r[key]) for r in read_csv(file)
+                          if frames.get(int(r["step"]))==ROOT/r["source"]}
+                if any(screened.get(i)!=0 for i in range(2000,8001,2000)):
+                    break
+            else:
+                summary["E_status"]="apparent slope; no sampled DXA or twin candidates in fit window"
+            summary["offset_status"]="sustained crossing" if "offset_GPa" in summary else "no validated sustained crossing"
         summaries.append(summary)
     control = summaries[0]
     for row in summaries:
-        for key in ("E_GPa","yield_GPa"):
+        for key in ("E_GPa","yield_GPa","UTS_GPa"):
             if key in control and key in row and control[key]:
                 row["reduction_"+key] = control[key] - row[key]
                 row["reduction_pct_"+key] = 100*(1 - row[key]/control[key])
+    for fit in fits:
+        if "E_GPa" in fit:
+            ref=next((r for r in fits if r["case"]=="D00" and r["start_strain"]==fit["start_strain"]
+                      and r["end_strain"]==fit["end_strain"] and r.get("E_GPa")),None)
+            if ref:
+                fit["reduction_pct_E_GPa"]=100*(1-fit["E_GPa"]/ref["E_GPa"])
     for name, rows, fields in (
         ("peak-sensitivity", sensitivity, ["case","seed","span_pct","points","last_step",
                                            "threshold_GPa","first_peak_strain","first_peak_GPa"]),

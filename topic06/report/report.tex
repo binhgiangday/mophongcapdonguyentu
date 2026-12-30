@@ -94,7 +94,7 @@ Case & $f_{\rm mesh}$ (\%) & $E_\mathrm{app}$ & $\sigma_y$ & $\sigma_{0.2}$ & Fi
 
 \clearpage
 \subsection{Available tensile response}
-\statefigure{0.97}{loading}{Available production Cauchy stress and elastic-range view. The centered mean is visual guidance. The data tables retain the raw samples.}{fig:load}
+\statefigure{0.97}{loading}{Available production Cauchy stress and elastic-range view. The line overlay is the centered mean. Crosses mark sustained peaks and squares mark UTS on completed curves. The data tables retain the raw samples.}{fig:load}
 The raw D35 maximum of \DMaxStress\ GPa occurs at \DMaxAt\% strain. The peak test uses a drop threshold of 0.103 GPa for D35. The current classification is \emph{\DPeakStatus}. To associate the first sustained peak with plastic flow, we require a preceding frame without DXA lines and two consecutive frames with a nonzero half-111 length, separated by at most 2,000 steps. This test cannot identify the line source. Table~\ref{tab:fit} reports fits only for windows covered by production, including residual scatter and the intercept. For D35, neither DXA lines nor twin candidates appear in the sampled fit interval. The three fits span 121.19--124.33 GPa. The slope decreases from 123.77 to 118.92 GPa between halves of the primary window. We interpret it as an apparent loading modulus, since reversibility has not been tested.
 \begin{table}[H]
 \centering
@@ -105,7 +105,7 @@ Case & Window (\%) & Points & $E_\mathrm{app}$ (GPa) & Intercept (GPa) & $R^2$ &
 \FitTable\bottomrule
 \end{tabular}
 \end{table}
-\IfFileExists{../figures/fit-offset.pdf}{\statefigure{0.64}{fit-offset}{Apparent elastic fit and offset line. A proof stress requires a sustained crossing of the offset line.}{fig:fit}}{}
+\IfFileExists{../figures/fit-offset.pdf}{\statefigure{0.99}{fit-offset}{Apparent elastic fit and offset line. A proof stress requires a sustained crossing of the offset line.}{fig:fit}}{}
 
 \clearpage
 \subsection{Void and local response}
@@ -166,6 +166,29 @@ At 12.0\% in D15, $V/V_0$ was 1.103 compared with 0.959 under affine deformation
 At 12.6\%, the first DXA signal totaled 21.90 nm, entirely open half-111 segments. The nearest sampled line point lay 6.64 nm from the tracked cavity center. These lines give no direct evidence of loop emission from the cavity.
 The maximum sampled volume ratio occurred at 12.0\%. At 20\%, the central volume fell to 2.088 nm$^3$ ($V/V_0=0.789$), below both the affine value of 0.913 and the box ratio of 1.004. The extents along X, Y and Z were 1.43, 1.53 and 2.48 nm, respectively. Elongation along the tensile axis is thus compatible with a decrease in volume. The raw UTS of 6.850 GPa occurred at 10.17\%, earlier than the structural transition.
 \statefigure{0.80}{D15-slices-122000}{Small cavity at the first confirmed twin-band frame. The region means in the text refer to the preceding frame.}{fig:d15twin}
+\subsection{Intermediate cavity and comparison at fixed strain}
+At 11.6\% the D25 trajectory shows two compatible $(1\bar{1}2)$ clusters with 1,039 and 357 atoms. At 11.8\% the larger successor contained 10,853 atoms with a maximum prior overlap of 99.2\%. The first DXA-positive frame at 12.0\% contained five open segments totaling 11.375 nm. The smallest sampled line-to-center distance was 3.05 nm. The replay of steps 114,000--116,000 failed the cell agreement test and was kept separate.
+
+\statefigure{0.79}{D25-slices-116000}{D25 at the first twin-compatible production frame. The following frame confirms persistence.}{fig:d25twin}
+\statefigure{0.97}{same-strain-100000}{Axial configurational stress at 10\% strain before the first confirmed band in each specimen. The upper row shows XZ and the lower row XY. The color range clips extreme atomic values.}{fig:aligned}
+\begin{table}[H]
+\centering
+\caption{Axial virial stress at 10\% strain in GPa. Counts accompany the 5~\AA\ shell and remote means. The final columns change only the equatorial shell thickness.}
+\label{tab:zones}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & $N_e$ & $\bar\sigma_e$ & $N_p$ & $\bar\sigma_p$ & $N_r$ & $\bar\sigma_r$ & $e$ (4~\AA) & $e$ (6~\AA)\\
+\midrule
+D15 & 105 & 11.01 & 47 & 3.97 & 88,885 & 7.15 & 14.18 & 10.43\\
+D25 & 236 & 10.87 & 118 & 1.69 & 88,866 & 7.13 & 12.42 & 10.40\\
+D35 & 413 & 10.73 & 194 & 2.64 & 88,868 & 7.13 & 11.97 & 10.11\\
+\bottomrule
+\end{tabular}
+\end{table}
+The equatorial means at 10\% strain exceed the corresponding remote and polar means for all porous cases (Table~\ref{tab:zones}). The equator-to-remote ratios range from 1.50 to 1.54. Narrowing the shell increases the estimated concentration. The initial equatorial means already range from 1.93 to 2.94 GPa at zero imposed strain. The loaded ratios contain a surface contribution and cannot be interpreted as continuum elastic concentration factors. The CSV tables include the 5th, 50th and 95th percentiles. At a free surface, assigning each atom its entire Voronoi volume could dilute the stress by including empty space.
+
+The PTM classification depends on distortion and thermal fluctuations. At the first D25 band, increasing the RMSD cutoff from 0.08 to 0.10 to 0.14 changes the BCC count from 68,648 to 89,439 to 89,581. A missing BCC assignment alone cannot establish a phase change. Positions and defect lines were analyzed at 300 K without quenching. DXA density is total line length divided by instantaneous cell volume, including the cavity.
+\statefigure{0.90}{porosity-effects}{Apparent modulus, UTS and reductions relative to D00. The same measurements are shown against geometric and mesh porosity. An unresolved yield stress leaves its reduction undefined.}{fig:effects}
 \section{Discussion}
 Centered averages spanning 0.04, 0.10 and 0.20 percentage points (5, 11 and 21 samples) placed the D00 peak between 10.06 and 10.08\% and the D35 peak between 10.10 and 10.13\%. Peak stresses differed by less than 0.003 GPa across these spans in each case. Raw UTS values do not depend on smoothing.
 

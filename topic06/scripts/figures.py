@@ -93,7 +93,7 @@ def loading():
                 ax.scatter(float(summary[key+"_strain"])*100,float(summary[key+"_GPa"]),
                            marker=marker,color=COLORS[case],zorder=5)
     ax.legend(frameon=False)
-    ax.set(title="Available production loading")
+    ax.set(title="Production loading")
     zoom.set(xlim=(-0.01,1.05),title="Small-strain interval")
     limits = [line.get_ydata()[(line.get_xdata()<=1.05)&(line.get_xdata()>=-0.01)] for line in zoom.lines]
     if limits and any(len(x) for x in limits):
@@ -126,20 +126,30 @@ def mechanics():
         save(figure,"fit-offset")
     if not any(row.get("E_GPa") for row in summaries):
         return
-    figure, axes = plt.subplots(2,2,figsize=(7.6,5.4),sharex=True)
-    fields = (("E_GPa","Apparent modulus (GPa)"),("yield_GPa","Yield stress (GPa)"),
-              ("reduction_pct_E_GPa","Modulus reduction (%)"),("reduction_pct_yield_GPa","Yield reduction (%)"))
+    figure, axes = plt.subplots(2,3,figsize=(10,5.3),sharex=True)
+    fields = (("E_GPa","Apparent modulus (GPa)"),("UTS_GPa","UTS (GPa)"),
+              ("yield_GPa","Yield stress (GPa)"),("reduction_pct_E_GPa","Modulus reduction (%)"),
+              ("reduction_pct_UTS_GPa","UTS reduction (%)"),("reduction_pct_yield_GPa","Yield reduction (%)"))
     for ax,(key,label) in zip(axes.flat,fields):
         points = [row for row in summaries if row.get(key)]
         ax.set_ylabel(label)
+        ax.grid(alpha=.18)
+        ax.set_xlim(-.09,1.32)
         if not points:
-            ax.text(0.5,0.5,"Pending",transform=ax.transAxes,ha="center",color="#566474")
+            ax.text(0.5,0.5,"No verified yield" if "yield" in key else "Unavailable",
+                    transform=ax.transAxes,ha="center",color="#566474")
+            ax.set_yticks([])
         for row in points:
             f,value = float(row["f_geo_pct"]),float(row[key])
-            ax.scatter(f,value,c=COLORS[row["case"]])
-            ax.annotate(row["case"],(f,value),xytext=(5,4),textcoords="offset points")
+            color=COLORS[row["case"]]
+            ax.scatter(f,value,c=color,s=25)
+            if row.get("f_mesh_pct"):
+                ax.scatter(float(row["f_mesh_pct"]),value,edgecolors=color,facecolors="none",s=50)
+            ax.annotate(row["case"],(f,value),xytext=(0,6),ha="center",fontsize=8,textcoords="offset points")
+        ax.margins(y=.18)
     for ax in axes[-1]:
-        ax.set_xlabel("Geometric porosity (%)")
+        ax.set_xlabel("Initial porosity (%)")
+    figure.suptitle("Filled: geometric porosity     Open: mesh porosity at 3.3 Å",fontsize=10)
     save(figure,"porosity-effects")
 
 

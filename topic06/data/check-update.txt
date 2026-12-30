@@ -1,2 +1,2 @@
-PASS PDF text, page numbering, references and measured D35 initial void, 12 pages
+PASS PDF text, page numbering, references and measured D35 initial void, 15 pages
 PASS mechanics, periodic geometry, cubic symmetry and available production tables
