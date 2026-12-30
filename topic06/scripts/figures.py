@@ -185,7 +185,7 @@ def micro_plots():
         plt.close(figure)
 
 
-def panels():
+def panels(supplement_only=False):
     for case in CASES:
         folders = sorted((LIVE/"panels"/case).glob("*.npz"),key=lambda path:int(path.stem))
         if not folders:
@@ -205,6 +205,9 @@ def panels():
                 point = float(case_summary[key])*1e6
                 step = int(min(folders,key=lambda path:abs(int(path.stem)-point)).stem)
                 wanted.update([step-2000,step,step+2000])
+        # Rebuild previously exported intermediate views with the same normalization.
+        existing = {int(p.stem.split("-")[-1]) for p in OUT.glob(f"{case}-slices-*.png")}
+        wanted = existing-wanted if supplement_only else wanted|existing
         for path in [p for p in folders if int(p.stem) in wanted]:
             step = int(path.stem)
             figure, axes = plt.subplots(2,3,figsize=(8,5.5))

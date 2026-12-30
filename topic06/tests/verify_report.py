@@ -33,3 +33,19 @@ assert len(pages) >= 5
 for idx,page in enumerate(pages,1):
     assert page.splitlines()[-1].strip()==str(idx)
 print(f"PASS PDF text, page numbering, references and measured D35 initial void, {len(pages)} pages")
+
+if expected=="COMPLETE":
+    with (ROOT/"data/mechanics.csv").open() as f:
+        cases=list(csv.DictReader(f))
+    assert len(cases)==4
+    for row in cases:
+        assert row["status"]=="complete" and int(row["last_step"])==200000
+        for key in ("E_GPa","first_peak_GPa","UTS_GPa","reduction_pct_E_GPa","reduction_pct_UTS_GPa"):
+            assert f'{float(row[key]):.3f}' in text, (row["case"],key)
+    with (ROOT/"data/void-growth.csv").open() as f:
+        for row in csv.DictReader(f):
+            if row["case"]!="D00":
+                for key in ("V0_nm3","max_V_V0","V_V0_at_20pct"):
+                    assert f'{float(row[key]):.3f}' in text, (row["case"],key)
+    assert json.loads((REPORT/"pending.json").read_text())==[]
+    print("PASS four complete curves and reported moduli, stress peaks, reductions and volume ratios")

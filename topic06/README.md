@@ -4,6 +4,31 @@
 
 Bốn ca D00, D15, D25 và D35 dùng cùng hộp 36×36×48 ô BCC và seed 84532. Nhánh này giữ riêng dữ liệu production trong `topic06/`. Thư mục `results/` là hồ sơ nguồn. Kết quả đã chạy được công bố theo độ dài quỹ đạo thực tại thời điểm xuất.
 
+## Bộ kết quả hoàn chỉnh
+
+Cả bốn mẫu đã đạt 20%. Bảng và báo cáo nằm trong Git. Để xem đúng quỹ đạo gốc, dùng bốn gói `D??-pull-resume-200000.tar` từ thư mục `topic06/live/` của phiên Cloud. Đối chiếu với [SHA-256 hiện hành](data/recovery.sha256). Các lệnh chạy mới phía dưới chỉ dành cho một thư mục riêng. Không dùng gói cũ bước 8.000 nếu có bộ hoàn chỉnh.
+
+Để phục hồi vào checkout mới, chép bốn TAR vào `topic06/live/` và kiểm tra trước khi giải nén. Chỉ áp dụng với đúng các gói đã xác minh và chưa có cây dữ liệu của ca đó.
+
+```bash
+set -e
+(cd topic06/live && sha256sum -c ../data/recovery.sha256)
+for c in D00 D15 D25 D35; do
+  test ! -e "topic06/live/$c"
+  test ! -e "topic06/live/panels/$c"
+done
+for c in D00 D15 D25 D35; do
+  tar -xf "topic06/live/$c-pull-resume-200000.tar"
+done
+python3 topic06/tests/bundles.py
+topic06/task checkpoint
+/usr/bin/python3 topic06/tests/production.py
+topic06/task report
+python3 topic06/tests/verify_report.py
+```
+
+Nếu checkout không có log biên dịch LaTeX, chạy `topic06/task report` trước khi kiểm tra PDF. Để dựng lại đồ thị chỉ cần các bảng kèm build và panels đã giải nén. Lệnh `topic06/task micro D00 D15 D25 D35 --append` kiểm tra nguồn khung và chuẩn Ω trước khi xử lý phần thiếu. Chạy trong checkout đã phục hồi đúng bốn ca. Để tạo lại toàn bộ bảng từ dump trong một bản sao độc lập, bỏ `--append`. Các tệp trong `tests/` có kiểm thử yêu cầu dữ liệu lớn ngoài Git.
+
 ## Thiết lập và chạy
 
 Chạy từ thư mục gốc repository trên Linux x86-64. Môi trường mặc định dùng bộ cài của repository và một Python vẽ riêng có NumPy, SciPy và Matplotlib. Nếu Python phân tích khác `/usr/bin/python3`, đặt `PLOT_PY` đến đúng executable. Dựng báo cáo cần pdfLaTeX và Poppler để kiểm tra PDF. Phiên bản và cấu hình CPU của lần thực thi nằm trong [environment.txt](data/environment.txt).
@@ -26,8 +51,7 @@ Nếu đã tải gói cục bộ `D35-resume-8000.tar.gz`, giải nén ở thư 
 
 ```bash
 topic06/task analyze
-topic06/task micro D35 --through 6000
-topic06/task micro D35 --append --through 8000
+topic06/task micro D00 D15 D25 D35    # chạy từ đầu nếu chưa có bảng hợp lệ
 topic06/task analyze
 topic06/task figures
 topic06/task report
@@ -77,3 +101,27 @@ python topic06/scripts/bands.py extract D35 108000 110000 112000 114000 116000 1
 ```
 
 Dùng `topic06/task event D35 108000 112000` sau khi phát lại đủ đoạn tương ứng. CSV replay lưu riêng sai khác nhiệt độ, ứng suất và tọa độ tại các khung dùng chung. Trường matched cho biết mức khớp theo dung sai của script. Khi vượt ngưỡng, chỉ diễn giải kết quả như một quỹ đạo chẩn đoán độc lập.
+
+## Tái lập kiểm tra dải cho từng mẫu
+
+Đã có bảng dải trong Git. Nếu tính từ các gói đã giải nén, dùng đúng các khung dưới đây. Dùng thư mục riêng cho quỹ đạo khác vì bộ trích xuất sử dụng lại tệp NPZ cùng bước. Thứ tự tham số là thứ tự đối chiếu cụm.
+
+```bash
+source activate.sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OVITO_THREAD_COUNT=1
+check_bands() {
+  python topic06/scripts/bands.py extract "$@"
+  /usr/bin/python3 topic06/scripts/bands.py fit "$@"
+}
+check_bands D00 126000 128000 130000 132000 134000
+check_bands D15 120000 122000 124000 126000 128000
+check_bands D25 114000 116000 118000 120000 122000
+check_bands D35 108000 110000 112000 114000 116000 118000
+```
+
+Các khảo sát riêng dùng cặp `topic06/task replay CASE START END` và `topic06/task event CASE START END` với ba đối số lấy từ tên bảng. Các khoảng là D00 126000–128000, D15 120000–122000, D25 114000–116000, D35 108000–112000 và D35 112000–114000. Các thư mục replay phải chưa tồn tại khi chạy lệnh đầu. Các gói giữ restart neo để tạo lại đoạn khảo sát, còn Git giữ bảng đối chiếu. Riêng D35 108000–112000 đạt điều kiện khớp. Sau khi tái lập đoạn này, dùng hai lệnh sau trong Bash để so sánh dải ở bước cách nhau 100.
+
+```bash
+python topic06/scripts/bands.py replay-extract D35 108000-112000 {108000..110100..100}
+/usr/bin/python3 topic06/scripts/bands.py replay-fit D35 108000-112000 {108000..110100..100}
+```

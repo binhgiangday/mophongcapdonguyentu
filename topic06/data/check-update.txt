@@ -1,2 +1,13 @@
-PASS PDF text, page numbering, references and measured D35 initial void, 15 pages
+PASS D00 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+PASS D15 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+PASS D25 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+PASS D35 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+exit=0
+/usr/bin/python3 topic06/tests/analysis.py
 PASS mechanics, periodic geometry, cubic symmetry and available production tables
+exit=0
+topic06/task report exit=0
+python3 topic06/tests/verify_report.py
+PASS PDF text, page numbering, references and measured D35 initial void, 14 pages
+PASS four complete curves and reported moduli, stress peaks, reductions and volume ratios
+exit=0

@@ -120,6 +120,23 @@ def main():
                            first_line["step"] if first_line else "--",
                            first_loop["step"] if first_loop else "--", str(twin_onset or "--"),
                            max_void["step"] if max_void else "--"])+r" \\")
+    comparison=[]
+    volumes=[]
+    for e in events:
+        case=e["case"]
+        m=summaries[case]
+        comparison.append(" & ".join([case,number(m["first_peak_strain"],2,100),
+            number(m["UTS_strain"],2,100),number(e["confirmed_twin_step"],1,0.0001),
+            number(e["first_nonzero_DXA_step"],1,0.0001),number(m.get("reduction_pct_E_GPa")),
+            number(m.get("reduction_pct_UTS_GPa"))])+r" \\")
+    for g in growth:
+        if g["case"]=="D00":
+            continue
+        last=next((r for r in rows(g["case"]+"-mesh") if r["step"]=="200000" and r["probe_A"]=="3.3"),{})
+        volumes.append(" & ".join([g["case"],number(g["V0_nm3"]),number(g["max_V_V0"]),
+            number(g["step_max"],1,0.0001),number(g["V_V0_at_20pct"]),
+            number(last.get("affine_V_V0")),number(last.get("box_V_V0"))])+r" \\")
+    doc.extend([macro("ComparisonTable","\n".join(comparison)),macro("GrowthTable","\n".join(volumes))])
     fit_table=[]
     for r in rows("fit-sensitivity"):
         if r["E_GPa"]:

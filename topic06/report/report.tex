@@ -16,11 +16,11 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries\color{ink} Nanovoid size, tensile strength, dislocation emission,\\ and void growth in single-crystal BCC tantalum}\\[5pt]
-{\large Full-size molecular dynamics progress report \quad \textbf{\ReportState}}
+{\large Production molecular dynamics study \quad \textbf{\ReportState}}
 \end{center}
 
 \section*{Abstract}
-Four periodic [001]-oriented BCC tantalum cells were built with void diameters of 0, 1.5, 2.5, and 3.5 nm. The recovered 3.5 nm cell reached the prescribed 30 ps isothermal-isobaric equilibration. Its subsequent production trajectory in this record reaches \DMaxStrain\% engineering strain, with an ultimate tensile strength of \DMaxStress\ GPa at \DMaxAt\% strain. The initial central void measured \DZeroMesh\ nm$^3$ with a 3.3~\AA\ alpha-shape probe. Twin-compatible bands first appear at 11.0\% strain, followed by an open DXA segment at 11.4\% in the production frames. The dense reference reached 20\% strain with a UTS of 6.863 GPa at 9.82\%. D15 reached a UTS of 6.850 GPa. The D25 elastic response is available, with loading still in progress.
+We simulated [001] tension to 20\% engineering strain in four periodic BCC tantalum cells at 300 K and $10^9$ s$^{-1}$. Increasing the initial cavity diameter from 0 to 3.5 nm reduced the fitted axial modulus from 124.54 to 122.16 GPa and the ultimate tensile strength (UTS) from 6.863 to 6.753 GPa. The first persistent twin-compatible band in the production frames shifted from 12.8 to 11.0\% strain. Dislocation analysis (DXA) resolved lines later in each case. Neither a specific yield stress nor closed-loop emission from the void was established by the sampled trajectories. At 20\%, only the 2.5 nm cavity exceeded its initial mesh volume. These comparisons describe single trajectories with periodic boundaries.
 
 \section{Introduction}
 A cavity in crystalline tantalum can modify the small-strain response, redistribute stress, and act as a source for plastic deformation. This study asks how cavity size changes apparent modulus, the first stress instability, and ultimate tensile strength. It also tests whether the first stress drop coincides with cavity growth beyond an affine control, emission of $a\langle111\rangle/2$ dislocations, or formation of a BCC twin band. In the fixed box used here, changing diameter also changes porosity and the spacing between adjacent cavity surfaces. Each model represents a periodic array of cavities.
@@ -48,6 +48,8 @@ All-cell PTM preserves structure and orientation information before DXA with a B
 The local configurational stress is $S_{zz}/(10^4\Omega)$ in GPa with $S_{zz}$ from \texttt{stress/atom NULL virial} in bar\,\AA$^3$. The D00 volume after 30 ps of NPT equilibration gives $\Omega=V_{00}/N_{00}=18.07777$~\AA$^3$ for all frames. The global sum divided by cell volume is compared with $-P_{zz}^{\mathrm{virial}}$ without the kinetic term. Reference-cell radial shells of 4--6~\AA\ from the nominal cavity surface are divided into equator ($|\cos\theta|\leq0.30$) and poles ($|\cos\theta|\geq0.85$). Atoms at least 45\% of the transverse build length from the cavity center serve as the remote reference.
 
 \section{Validation}
+Each case has 301 NPT and 2,001 loading samples, including step zero. The final 5 ps NPT mean temperatures range from 299.960 to 299.987 K. The absolute means of the three normal pressures in those blocks were below 9 bar. During loading the largest absolute 5 ps block mean of either transverse pressure was 12.19 bar or less (160 blocks across four cells). These checks concern averages, with instantaneous fluctuations retained in the raw tables.
+
 D25 resumed at NPT step 6,000 after interruption at step 6,400. The five shared thermo samples agreed to within $4.3\times10^{-10}$ in their respective output units. Only the resumed segment contributes from step 6,000 onward.
 Both reference checksums matched. The recovered D35 checkpoint contained 123,173 atoms and mobile velocities at step 29,000. The archived CG minimization lowered the energy from $-997142.391$ to $-997169.240$ eV in 91 iterations. It stopped with zero line-search step and a final two-norm force of $8.70\times10^{-4}$ eV/\AA. The two-rank run restored fix \texttt{eq}'s Nos\'e--Hoover state. The recovered NPT trace through step 30,000 agrees with the archived trace at the printed precision, which provides an independent check before production pulling. At zero strain $L_{z0}=158.699433371013$~\AA. A separate 576-atom restart test exercised both production inputs. The continuous and interrupted NPT results matched within the test tolerances. At the loading boundary, force re-evaluation changed the printed pressure by up to 2.561 bar in this test. After 200 more steps the pressure differences were below 0.05 bar. The test also verified the exact engineering strain slope and configurational virial sum.
 
@@ -64,7 +66,6 @@ Block end (ps)&$T$ (K)&$P_{xx}$ (bar)&$P_{yy}$ (bar)&$P_{zz}$ (bar)&$L_z$ (\AA)\
 
 \statefigure{0.88}{npt}{Equilibration sampled every 100 steps. The D35 record combines the archived prefix and overlapping verified restart continuation.}{fig:npt}
 
-\clearpage
 \section{Results}
 \subsection{State of the production series}
 \begin{table}[H]
@@ -82,7 +83,7 @@ Case & Atoms & $f_\mathrm{geo}$ (\%) & $f_\mathrm{del}$ (\%) & NPT step & Last s
 
 \begin{table}[H]
 \centering
-\caption{Available mechanical metrics. All stress and modulus entries are in GPa. $f_{\rm mesh}$ is measured after NPT. A dash indicates insufficient production data or evidence.}
+\caption{Mechanical metrics. All stress and modulus entries are in GPa. $f_{\rm mesh}$ is measured after NPT. A dash indicates insufficient production data or evidence.}
 \label{tab:mech}
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -92,9 +93,8 @@ Case & $f_{\rm mesh}$ (\%) & $E_\mathrm{app}$ & $\sigma_y$ & $\sigma_{0.2}$ & Fi
 \end{tabular}
 \end{table}
 
-\clearpage
-\subsection{Available tensile response}
-\statefigure{0.97}{loading}{Available production Cauchy stress and elastic-range view. The line overlay is the centered mean. Crosses mark sustained peaks and squares mark UTS on completed curves. The data tables retain the raw samples.}{fig:load}
+\subsection{Tensile response}
+\statefigure{0.97}{loading}{Production Cauchy stress and elastic-range view. The line overlay is the centered mean. Crosses mark sustained peaks and squares mark UTS on completed curves. The data tables retain the raw samples.}{fig:load}
 The raw D35 maximum of \DMaxStress\ GPa occurs at \DMaxAt\% strain. The peak test uses a drop threshold of 0.103 GPa for D35. The current classification is \emph{\DPeakStatus}. To associate the first sustained peak with plastic flow, we require a preceding frame without DXA lines and two consecutive frames with a nonzero half-111 length, separated by at most 2,000 steps. This test cannot identify the line source. Table~\ref{tab:fit} reports fits only for windows covered by production, including residual scatter and the intercept. For D35, neither DXA lines nor twin candidates appear in the sampled fit interval. The three fits span 121.19--124.33 GPa. The slope decreases from 123.77 to 118.92 GPa between halves of the primary window. We interpret it as an apparent loading modulus, since reversibility has not been tested.
 \begin{table}[H]
 \centering
@@ -107,7 +107,6 @@ Case & Window (\%) & Points & $E_\mathrm{app}$ (GPa) & Intercept (GPa) & $R^2$ &
 \end{table}
 \IfFileExists{../figures/fit-offset.pdf}{\statefigure{0.99}{fit-offset}{Apparent elastic fit and offset line. A proof stress requires a sustained crossing of the offset line.}{fig:fit}}{}
 
-\clearpage
 \subsection{Void and local response}
 The D35 zero-strain void has $V_0=\DZeroMesh$ nm$^3$ at the 3.3~\AA\ probe. Table~\ref{tab:probe} shows probe sensitivity. The maximum sampled ratio in the available \DAnalyzedFrames\ mesh frames through step \DLastFrame\ is \DMaxRatio. At zero applied strain, the 5~\AA\ shell estimates are \DEquator\ GPa in the equator, \DPoles\ GPa in the poles, and \DRemote\ GPa remotely. At the last analyzed frame, the corresponding equatorial and remote means are \DLatestEquator\ and \DLatestRemote\ GPa. The corresponding ratio of regional means is \DLastK. Initial surface stress contributes to this contrast. The region boundaries follow the cell deformation and approximate the evolving cavity surface. The matching thermo/frame virial check passed for every analyzed production frame. The D00 build control showed \DBuildControl\ empty regions at all four probe radii. After equilibration D00 also had zero empty regions for all four probes. Its initial mesh porosity is zero and $V/V_0$ is undefined. The D35 affine control at the last analyzed frame gives $V/V_0=\DLatestAffine$. At this same step the measured ratio is \DLastRatio\ and the box ratio is \DLastBox. Departure from the affine prediction includes elastic relaxation and surface reconstruction. An irreversible volume increment would require additional evidence.
 \begin{table}[H]
@@ -133,7 +132,6 @@ Case & Last frame & Before DXA & First DXA & First 111 loop & Twin & Max $V/V_0$
 \end{tabular}
 \end{table}
 
-\clearpage
 \IfFileExists{../figures/D35-slices-000000.pdf}{\statefigure{0.83}{D35-slices-000000}{D35 at the start of tensile loading. Blue marks BCC in the PTM panels and orange marks the remaining sites. DXA geometry is clipped to the same 5.2~\AA\ slabs. The stress estimate is shown at fixed color limits.}{fig:slice}}{}
 
 \subsection{Twin-band and dislocation sequence in D35}
@@ -147,14 +145,12 @@ Step & Plane normal & Shear axis & Sites & Normal & Shear & Overlap\\\midrule
 \BandsTable\bottomrule
 \end{tabular}
 \end{table}
-\clearpage
 \subsection{Temporal resolution of the twin screen}
 A separate replay from the step 108,000 production checkpoint covered 10.8--11.2\% strain at intervals of 0.01 percentage points. Across 41 samples the largest differences from the production thermo data were $1.58\times10^{-12}$ GPa in stress and $1.58\times10^{-11}$ K in temperature (upper bounds). At shared frames the maximum coordinate deviation was below $1.01\times10^{-9}$~\AA. Applying the same spatial criteria over 10.80--11.01\%, the first qualifying $(11\bar{2})$ band contained 106 atoms at 10.88\%. At 10.89\% the cluster had 133 sites and retained 95.3\% of its earlier members. A 76-site precursor at 10.87\% fell below the size threshold. This threshold crossing refines the onset interval without identifying a unique nucleation instant. The supplemental tables carry the prefix \texttt{D35-replay-108000-112000}.
 A second replay beginning at step 112,000 failed the agreement test. Its largest axial stress difference was $1.80\times10^{-4}$ GPa at the restart. At step 114,000 the maximum cell component difference was $2.42\times10^{-7}$~\AA, exceeding the $10^{-8}$~\AA\ tolerance. On this separate trajectory DXA detected an open segment at 11.37 and 11.38\%, none at 11.39\%, and an open segment at 11.40\%. These observations illustrate sensitivity to sampling. The production onset remains bracketed by the observations at 11.2 and 11.4\%.
 \subsection{Matched views across the stress drop}
 \statefigure{0.80}{D35-slices-110000}{D35 at the first sampled twin-band frame. The PTM view marks BCC sites in blue, including reoriented BCC. The orientation and shear checks in Table~\ref{tab:bands} distinguish the bands.}{fig:twinframe}
 \statefigure{0.80}{D35-slices-116000}{D35 after the first open DXA segment. Only portions of lines inside the displayed slabs are drawn. Compare the shape and stress field with Fig.~\ref{fig:twinframe}.}{fig:after}
-\clearpage
 \subsection{D35 at the end of loading}
 The merged record contains 2,001 unique stress samples and 101 structural frames. At 20\% strain the axial stress was 1.348 GPa, about one fifth of the UTS. The central void reached its maximum sampled $V/V_0=1.148$ at 11.2\% and contracted to 0.972 at 20\%, compared with 0.983 for the affine mesh and 1.003 for the box volume ratio. At the endpoint the center-connected region occupied 25.564 of the 25.714 nm$^3$ of total empty space. We exclude the second disconnected region from the central volume. DXA identified 201.23 nm of line length, including 189.43 nm of $a\langle111\rangle/2$ character. None of the 101 frames resolved a closed loop of that family.
 \statefigure{0.80}{D35-slices-200000}{D35 at 20\% strain. The slabs use the same selection as in Fig.~\ref{fig:twinframe}.}{fig:d35end}
@@ -189,6 +185,35 @@ The equatorial means at 10\% strain exceed the corresponding remote and polar me
 
 The PTM classification depends on distortion and thermal fluctuations. At the first D25 band, increasing the RMSD cutoff from 0.08 to 0.10 to 0.14 changes the BCC count from 68,648 to 89,439 to 89,581. A missing BCC assignment alone cannot establish a phase change. Positions and defect lines were analyzed at 300 K without quenching. DXA density is total line length divided by instantaneous cell volume, including the cavity.
 \statefigure{0.90}{porosity-effects}{Apparent modulus, UTS and reductions relative to D00. The same measurements are shown against geometric and mesh porosity. An unresolved yield stress leaves its reduction undefined.}{fig:effects}
+\subsection{Comparison across diameters}
+\begin{table}[H]
+\centering
+\caption{Engineering strains in percent for the smoothed peak, raw maximum, first persistent band and first DXA line. Reductions relative to the dense control use $100(1-X_D/X_{00})$.}
+\label{tab:comparison}
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & Peak & UTS & Band & DXA & $E$ reduction (\%) & UTS reduction (\%)\\
+\midrule
+\ComparisonTable
+\bottomrule
+\end{tabular}
+\end{table}
+All four curves have a broad maximum near 10\% (Fig.~\ref{fig:load}). Table~\ref{tab:comparison} separates this maximum from the structural transition. At the 0.2 percentage point sampling interval the first persistent band advances by 0.6 percentage points at each diameter increment. The first nonzero DXA signal follows two sampled intervals later in every case. A single seed and discrete frame times preclude inference of a universal delay. No sampled line was classified as an infinite periodic line or a closed half-111 loop. The line coordinates therefore cannot establish emission of a closed loop from a cavity.
+\begin{table}[H]
+\centering
+\caption{Central volume and controls with a 3.3~\AA\ probe. Peak denotes the largest sampled central volume ratio. The last three columns are evaluated at 20\% strain.}
+\label{tab:volume}
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & $V_0$ (nm$^3$) & Peak & Strain at peak (\%) & $V/V_0$ & Affine & Box\\
+\midrule
+\GrowthTable
+\bottomrule
+\end{tabular}
+\end{table}
+D25 reached its maximum at 19.6\% strain. At the endpoint its central volume of 11.953 nm$^3$ exceeded the initial value by 24.7\%, whereas the same affine transformation applied to the initial frame reduced the mesh volume by 1.5\%. Neither of the other two cavities finished above its initial volume (Table~\ref{tab:volume}). The pronounced increase in D25 is specific to this trajectory. The comparison with the affine reference cannot distinguish irreversible growth from elastic relaxation and surface reconstruction.
+
+\statefigure{0.97}{same-strain-200000}{Axial virial stress at the common endpoint. The crops and color scale match Fig.~\ref{fig:aligned}.}{fig:final}
 \section{Discussion}
 Centered averages spanning 0.04, 0.10 and 0.20 percentage points (5, 11 and 21 samples) placed the D00 peak between 10.06 and 10.08\% and the D35 peak between 10.10 and 10.13\%. Peak stresses differed by less than 0.003 GPa across these spans in each case. Raw UTS values do not depend on smoothing.
 
@@ -199,13 +224,13 @@ The complete D35 trajectory has a UTS 0.110 GPa (1.60\%) below D00. The raw maxi
 At 2.5 nm, the 3.3~\AA\ probe measured an initial central volume of 9.587 nm$^3$. The D25 primary modulus (123.679 GPa) is 0.69\% below D00. Table~\ref{tab:fit} shows the ordering of all four slopes for each window.
 The D00 slope of 124.543 GPa exceeds the D35 slope by 2.384 GPa (1.91\% of the dense value). The reduction persists for 0--0.5\% strain (1.46\%) and 0.2--1.0\% (1.57\%). Although the sign is consistent, shifting the fit window changes each individual modulus by more than the primary between-case difference. This comparison therefore depends on using identical strain ranges. Neither sample showed DXA lines or twin candidates at the sampled frames through 1\%.
 
-The continuum porosity and site deficit vary as expected for a sphere cut through a discrete lattice (Table~\ref{tab:runs}). The difference between these geometric measures and the D35 alpha-shape porosity (Table~\ref{tab:mech}) reflects their different definitions. The initial mesh lies along a surface constructed from atom centers. Initial local surface stresses also differ from the far-field mean before tensile strain is applied. For D35 the raw response recrosses the offset line near 2.7\% strain. None of the crossings clears the prescribed negative mean margin of two residual standard deviations during the following 0.1 percentage points. The proof stress therefore remains unresolved under this criterion. A comparison of strength across diameters requires the remaining loading curves.
+The continuum porosity and site deficit vary as expected for a sphere cut through a discrete lattice (Table~\ref{tab:runs}). The difference between these geometric measures and the D35 alpha-shape porosity (Table~\ref{tab:mech}) reflects their different definitions. The initial mesh lies along a surface constructed from atom centers. Initial local surface stresses also differ from the far-field mean before tensile strain is applied. For D35 the raw response recrosses the offset line near 2.7\% strain. None of the crossings clears the prescribed negative mean margin of two residual standard deviations during the following 0.1 percentage points. The proof stress therefore remains unresolved under this criterion. The other three cases likewise fail the sustained offset criterion. An absent proof stress here reflects that numerical definition. The atomistic observations provide independent evidence of deformation mechanisms.
 
 \section{Limitations}
 A single seed per diameter supports trajectory-level observations. Adjacent frames are temporally correlated. The strain rate of $10^9$ s$^{-1}$ and nanometer periodic ligaments can affect thermally activated nucleation, apparent onset stress, and defect interactions. The EAM model constrains elastic, surface, and defect energetics, and the Ravelo study considers shock loading rather than the tensile benchmark used here. Probe radius and thermal disorder affect inferred void boundaries and PTM classification. Frame cadence, length definition, and periodic image interactions limit inference about individual loops and twins.
 
 \section{Conclusions}
-All four production-scale geometries and NPT stages pass the available geometry and restart checks. Tables~\ref{tab:runs}--\ref{tab:event} delimit the measured loading and atomistic observations. The D35 smoothed peak at 10.10\% precedes the first resolved twin bands and subsequent detectable DXA activity. This ordering precludes assignment of the peak to a specific slip loop from these frames. The changes in modulus, yield and UTS across diameters remain open.
+All four production-scale geometries and NPT stages pass the available geometry and restart checks. Tables~\ref{tab:runs}--\ref{tab:event} delimit the measured loading and atomistic observations. The D35 smoothed peak at 10.10\% precedes the first resolved twin bands and subsequent detectable DXA activity. This ordering precludes assignment of the peak to a specific slip loop from these frames. At the largest diameter the primary modulus and UTS fell by 1.91\% and 1.60\%, respectively. The change in first observed band strain is more conspicuous than the change in peak stress. The terminal volume ratios are nonmonotonic with initial diameter. Replicate seeds and a separate unloading protocol would be needed to quantify variability and residual cavity growth.
 
 \begin{thebibliography}{9}\small
 \bibitem{ravelo} R. Ravelo et al., Shock-induced plasticity in tantalum single crystals, \emph{Phys. Rev. B} 88, 134101 (2013). \url{https://doi.org/10.1103/PhysRevB.88.134101}.
@@ -220,5 +245,5 @@ All four production-scale geometries and NPT stages pass the available geometry 
 \section{Band identification}
 Within the 8-degree cubic orientation tolerance, each candidate was assigned to the compatible twin system with the greatest absolute projected shear. We estimated the deformation gradient from the parent neighbor shell within 4~\AA\ of each atom and removed the macroscopic box extension. Atoms with projected shear magnitude at least 0.25 were connected within 4.1~\AA\ in the periodic parent cell. Local planes were fitted by PCA within 10~\AA\ with at least 20 points and a smallest-to-middle covariance eigenvalue ratio below 0.35. We required at least 100 sites, planar neighborhoods at half the sites or more, median normal and shear-axis deviations within 10 and 15 degrees, respectively, and at least 70\% membership overlap over successive frames. These exploratory filters describe the observed bands. They do not measure a population probability.
 \section{Reproduction}
-Use LAMMPS 22 Jul 2025 Update 4 with MPICH 4.3.2, OVITO 3.17.2, and Python as specified in the environment record. From the repository root run \texttt{topic06/task build all} then \texttt{topic06/task resume}. Parse thermo with \texttt{topic06/task analyze}. Process production frames with \texttt{topic06/task micro D35}, then rerun analysis before generating figures and this report. Timestep, seed, and source segment are preserved in each table. The checkpoint digest ledger records readable binary states. All archived and current production quantities in this report trace to the raw production series or the full-size geometry.
+Use LAMMPS 22 Jul 2025 Update 4, MPICH 4.3.2 and OVITO 3.17.2. From the repository root, use \texttt{topic06/task} with \texttt{build all}, \texttt{resume}, \texttt{checkpoint}, \texttt{analyze}, \texttt{micro D00 D15 D25 D35} and \texttt{analyze} again. Follow the README for band extraction, then run \texttt{figures}, \texttt{report} and the production audit. D35 resumed loading at steps 72,000 and 108,000, replacing 900 and 500 trailing steps. Use the four verified bundles to reproduce the historical trajectories. Different restart schedules may diverge.
 \end{document}

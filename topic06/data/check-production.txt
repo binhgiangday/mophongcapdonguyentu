@@ -1,0 +1,57 @@
+topic06/task checkpoint
+D00 eq 30000 live/D00/eq/part-000000/end.restart
+D00 pull 200000 live/D00/pull/part-000000/end.restart
+D15 eq 30000 live/D15/eq/part-000000/end.restart
+D15 pull 200000 live/D15/pull/part-000000/end.restart
+D25 eq 30000 live/D25/eq/part-000001/end.restart
+D25 pull 200000 live/D25/pull/part-000000/end.restart
+D35 eq 30000 live/D35/eq/part-000000/end.restart
+D35 pull 200000 live/D35/pull/part-000002/end.restart
+exit=0
+topic06/task analyze
+exit=0
+topic06/task micro D00 D15 D25 D35 --append
+exit=0
+topic06/task analyze
+exit=0
+topic06/task bundle D25
+/workspace/mophongcapdonguyentu/topic06/live/D25-pull-resume-200000.tar 440494080 2856fdc2814857c6260d69907656781d3ccc1a39b40740fdda112ff4e3e616f6
+exit=0
+topic06/task verify
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/build build.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/eq_continuous eq.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/eq_first eq.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/eq_resume eq.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/pull_continuous pull.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/pull_first pull.in
+/workspace/mophongcapdonguyentu/topic06/live/tests/tmpyl4y7ai2/pull_resume pull.in
+Boundary re-evaluation max pressure difference (bar): 2.560535799730303
+PASS NPT and loading restart; N=576; final strain=0.000300000; virial sum/V=7236.015437194 bar
+PASS mechanics, periodic geometry, cubic symmetry and available production tables
+exit=0
+topic06/task figures
+exit=0
+topic06/task figures (300 dpi raster layers in vector PDF) exit=0
+topic06/task bundle D35 (D00-calibrated panels)
+/workspace/mophongcapdonguyentu/topic06/live/D35-pull-resume-200000.tar 477880320 8d2c10342646345c7a2a9d2dd42917396756214707f1d5abfb2b04ed537ba3a8
+exit=0
+python3 topic06/tests/bundles.py
+PASS D35-pull-resume-200000.tar hash, restarts, logs, panels and 101 production frame hashes
+PASS D00-pull-resume-200000.tar hash, restarts, logs, panels and 101 production frame hashes
+PASS D15-pull-resume-200000.tar hash, restarts, logs, panels and 101 production frame hashes
+PASS D25-pull-resume-200000.tar hash, restarts, logs, panels and 101 production frame hashes
+exit=0
+/usr/bin/python3 topic06/tests/production.py
+PASS D00 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+PASS D15 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+PASS D25 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+PASS D35 301 NPT samples, 2001 tensile samples, 101 frames, restart hashes, fits, events and views
+exit=0
+/usr/bin/python3 topic06/tests/analysis.py
+PASS mechanics, periodic geometry, cubic symmetry and available production tables
+exit=0
+topic06/task report exit=0
+python3 topic06/tests/verify_report.py
+PASS PDF text, page numbering, references and measured D35 initial void, 14 pages
+PASS four complete curves and reported moduli, stress peaks, reductions and volume ratios
+exit=0

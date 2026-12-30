@@ -83,3 +83,15 @@ D00 có 124.416 nguyên tử trong 2.249.163,78277 Å³ ở cuối NPT. Dùng Ω
 Trong `data/peak-sensitivity.csv`, cột `span_pct` là khoảng biến dạng giữa hai đầu cửa sổ đối xứng, tính bằng điểm phần trăm. Các cửa sổ 0,04, 0,10 và 0,20 gồm 5, 11 và 21 mẫu nhiệt động. Bỏ qua hai biên nếu không đủ mẫu. Ngưỡng sụt lấy từ phần dư cùng phép fit chính, giữ nguyên khi đổi độ rộng. Chỉ dùng cửa sổ 0,10 cho phân loại đỉnh trong bảng cơ tính. UTS luôn lấy từ dữ liệu thô khi hoàn thành.
 
 D15 cho thấy vì sao cần giữ cả ba phép fit. Trong cửa sổ 0,1–0,8%, E thấp hơn D00 khoảng 0,21%. Trong hai cửa sổ phụ, E cao hơn D00. Chưa thể khẳng định thay đổi độ cứng do lỗ 1,5 nm từ chênh lệch nhỏ này.
+
+## 9. Đọc kết quả của cả bốn quỹ đạo
+
+Đọc [bảng cơ tính](data/mechanics.csv) theo thứ tự D00, D15, D25, D35. Ở 0,1–0,8%, E_app giảm lần lượt 0%, 0,211%, 0,694% và 1,914% so với mẫu đặc. Với UTS, bốn mức giảm là 0%, 0,185%, 0,588% và 1,602%. Đây là bốn lần chạy cùng seed, mỗi đường kính chỉ có một quỹ đạo. Chênh lệch nhỏ không đủ để suy ra quy luật vật liệu hay khoảng tin cậy.
+
+- **Kiểm tra phép chia.** D25 có UTS 6,822432 GPa và D00 có UTS 6,862796 GPa. Tính 100 × (1 − 6,822432/6,862796) được 0,588%. Xem bước 104.000 của [D25](data/D25-pull.csv) và 98.200 của [D00](data/D00-pull.csv). Biến dạng của hai cực đại khác nhau.
+- **Đọc hình cùng biến dạng.** Mở [lát cắt 10%](figures/same-strain-100000.png). Vùng đỏ cho biết ứng suất virial kéo cao. Dùng thêm số liệu ở bước 100.000 trong các bảng `*-region-stress.csv`, chọn `shell_A=5`. Với D25, trung bình ở xích đạo, cực và xa lỗ lần lượt là 10,87, 1,69 và 7,13 GPa. Tỉ số xích đạo/xa lỗ xấp xỉ 1,52. Thay 5 Å bằng 4 và 6 Å làm trung bình xích đạo đổi thành 12,42 và 10,40 GPa. Bề mặt đóng góp cả khi chưa đặt tải.
+- **Đọc thời điểm.** Trên lưới chung, bước đầu đạt tiêu chí dải song tinh là 128.000, 122.000, 116.000 và 110.000. Đối chiếu thêm khung kế tiếp trong bảng `*-bands.csv`. DXA ghi nhận đường đầu tiên sau đó 4.000 bước ở mỗi ca. Đây là độ lệch giữa hai thời điểm lấy mẫu. Chưa có bằng chứng rằng song tinh là nguyên nhân trực tiếp gây ra các đoạn lệch mạng đó.
+- **Đọc thể tích.** Ở 20%, V/V₀ lần lượt bằng 0,789, 1,247 và 0,972 cho D15, D25, D35. Tỉ số affine tương ứng là 0,913, 0,985 và 0,983. Chỉ D25 lớn hơn thể tích ban đầu ở cuối tải. Không suy ra mức tăng thể tích vĩnh viễn nếu chưa dỡ tải. Xem cả lịch sử trong [đồ thị vi cấu trúc](figures/microstructure.png).
+- **Đọc các ô thiếu.** Đỉnh ứng suất đầu của cả bốn mẫu xảy ra trước các dấu hiệu cấu trúc đã xác nhận. Vì thiếu bằng chứng DXA ngay quanh đỉnh, σ_y và mức giảm σ_y không xác định theo tiêu chí sử dụng. Các giao điểm offset không vượt kiểm tra độ bền sau giao. Ô trống trong các cột này không có nghĩa ứng suất bằng 0. Số vòng kín bằng 0 có nghĩa DXA không nhận dạng được vòng kín thuộc họ đang xét trong các khung đã lưu.
+
+Các bước khảo sát dày của D00, D15 và D25 đều có `matched=False`. Chỉ đoạn D35 108.000–112.000 đạt ngưỡng đối chiếu. Vì thế khi so sánh bốn mẫu, dùng bảng [events.csv](data/events.csv) với cùng khoảng cách 2.000 bước. Mỗi bước tương ứng 1 fs. Giữa hai khung là 2 ps hoặc 0,2 điểm phần trăm biến dạng.
