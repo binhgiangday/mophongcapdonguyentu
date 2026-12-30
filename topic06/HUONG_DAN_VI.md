@@ -77,3 +77,9 @@ Lệnh `topic06/task event D35 112000 114000` so sánh 21 mẫu nhiệt động,
 D00 có 124.416 nguyên tử trong 2.249.163,78277 Å³ ở cuối NPT. Dùng Ω = 18,07776960 Å³/nguyên tử cho ứng suất vùng. Sau khi đổi chuẩn, chạy lại `topic06/task micro D35 --through 200000` một lần để đồng bộ cả bảng lẫn lát cắt. Mô đun từ áp suất toàn hộp không phụ thuộc Ω. Kiểm tra bốn bán kính dò trên D00 tại bước kéo 0 đều cho số miền rỗng bằng 0. Vì vậy độ rỗng mesh bằng 0, còn V/V₀ để trống vì không có lỗ ban đầu.
 
 Đọc từng cặp cùng cửa sổ trong `data/fit-sensitivity.csv`. Mức giảm E của D35 so với D00 là 1,91% ở 0,1–0,8%, 1,46% ở 0–0,5% và 1,57% ở 0,2–1,0%. Độ dốc từng mẫu thay đổi theo cửa sổ nhiều hơn mức chênh tuyệt đối 2,384 GPa giữa hai mẫu trên cửa sổ chính. Vì thế chỉ so sánh các cửa sổ tương ứng và giữ nguyên kết quả nhạy cảm này khi bàn về độ rỗng.
+
+### Độ nhạy của đỉnh và lỗ nhỏ
+
+Trong `data/peak-sensitivity.csv`, cột `span_pct` là khoảng biến dạng giữa hai đầu cửa sổ đối xứng, tính bằng điểm phần trăm. Các cửa sổ 0,04, 0,10 và 0,20 gồm 5, 11 và 21 mẫu nhiệt động. Bỏ qua hai biên nếu không đủ mẫu. Ngưỡng sụt lấy từ phần dư cùng phép fit chính, giữ nguyên khi đổi độ rộng. Chỉ dùng cửa sổ 0,10 cho phân loại đỉnh trong bảng cơ tính. UTS luôn lấy từ dữ liệu thô khi hoàn thành.
+
+D15 cho thấy vì sao cần giữ cả ba phép fit. Trong cửa sổ 0,1–0,8%, E thấp hơn D00 khoảng 0,21%. Trong hai cửa sổ phụ, E cao hơn D00. Chưa thể khẳng định thay đổi độ cứng do lỗ 1,5 nm từ chênh lệch nhỏ này.

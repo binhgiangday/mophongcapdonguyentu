@@ -69,11 +69,11 @@ def offset(x, y, fit, after):
         return root, slope*(root-0.002)+fit["intercept_GPa"]
 
 
-def smoothing(x, y):
+def smoothing(x, y, half_width=SMOOTH_HALF_WIDTH):
     smooth = np.full(len(x), np.nan)
     for i, strain in enumerate(x):
-        if strain-x[0] >= SMOOTH_HALF_WIDTH-1e-10 and x[-1]-strain >= SMOOTH_HALF_WIDTH-1e-10:
-            smooth[i] = y[abs(x-strain) <= SMOOTH_HALF_WIDTH+1e-10].mean()
+        if strain-x[0] >= half_width-1e-10 and x[-1]-strain >= half_width-1e-10:
+            smooth[i] = y[abs(x-strain) <= half_width+1e-10].mean()
     return smooth
 
 
@@ -93,6 +93,7 @@ def archived_eq():
 def main():
     seed = 84532
     geom = {r["case"]: r for r in read_csv(DATA/"geometry.csv")}
+    sensitivity = []
     manifest, summaries, fits, blocks, load_blocks = [], [], [], [], []
     checkpoint_ledger = DATA/"validated-checkpoints.csv"
     checkpoints = {(r["case"],r["stage"]): r for r in read_csv(checkpoint_ledger)} if checkpoint_ledger.exists() else {}
@@ -205,6 +206,14 @@ def main():
                         fit_record |= dict(offset_strain=crossing[0], offset_GPa=crossing[1])
                     fit_record |= result
                     if (start,end) == FIT_WINDOWS[0]:
+                        for width in (0.0002, SMOOTH_HALF_WIDTH, 0.001):
+                            curve = smooth if width == SMOOTH_HALF_WIDTH else smoothing(x,y,width)
+                            peak = first_peak(x,curve,result,end)
+                            sensitivity.append(dict(case=case, seed=seed, span_pct=200*width,
+                                points=round(2*width/0.0001)+1, last_step=int(raw[-1,0]),
+                                threshold_GPa=max(DROP_FLOOR_GPA,DROP_SIGMA*result["residual_sd_GPa"]),
+                                first_peak_strain=x[peak] if peak is not None else None,
+                                first_peak_GPa=curve[peak] if peak is not None else None))
                         candidate = first_peak(x,smooth,result,end)
                         summary |= dict(E_GPa=result["E_GPa"], E_status="provisional pending mechanism check")
                         if candidate is not None:
@@ -221,6 +230,8 @@ def main():
                 row["reduction_"+key] = control[key] - row[key]
                 row["reduction_pct_"+key] = 100*(1 - row[key]/control[key])
     for name, rows, fields in (
+        ("peak-sensitivity", sensitivity, ["case","seed","span_pct","points","last_step",
+                                           "threshold_GPa","first_peak_strain","first_peak_GPa"]),
         ("npt-blocks", blocks, ["case","seed","end_ps","samples"]),
         ("lateral-blocks", load_blocks, ["case","seed","end_ps"]),
         ("mechanics", summaries, ["case","seed","D_nm","N","f_geo","f_del","f_geo_pct","f_del_pct",

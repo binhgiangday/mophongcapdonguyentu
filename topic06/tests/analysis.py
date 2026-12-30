@@ -27,6 +27,11 @@ def test_mechanics():
     s = np.minimum(120*x,1.56)-200*np.maximum(x-0.013,0)
     j = first_peak(x,smoothing(x,s),fit,0.008)
     assert j is not None and abs(x[j]-0.013)<0.0006
+    for half_width in (0.0002,0.0005,0.001):
+        k=round(half_width*10000)
+        curve=smoothing(x,s,half_width)
+        assert np.isnan(curve[:k]).all() and np.isnan(curve[-k:]).all()
+        np.testing.assert_allclose(curve[k:-k],np.convolve(s,np.ones(2*k+1)/(2*k+1),"valid"))
     assert len(cubic_group())==24
     np.testing.assert_allclose(np.linalg.det(cubic_group()),1)
     matrix=rotation(np.array([1,1,1]),60)
