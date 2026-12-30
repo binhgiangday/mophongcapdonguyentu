@@ -7,11 +7,13 @@ Seed 84532, Ta1 Ravelo, 36×36×48 BCC, 300 K và 1 fs. Mỗi mẫu cần 30.000
 | D35 | 123.173 | 30000 | 200000 | 20.00% | pull 200000 | 101 frame đến bước 200000 |
 | D00 | 124.416 | 30000 | 200000 | 20.00% | pull 200000 | 101 frame đến bước 200000 |
 | D15 | 124.303 | 30000 | 200000 | 20.00% | pull 200000 | 101 frame đến bước 200000 |
-| D25 | 123.957 | 1200 | 0 | 0.00% | eq 1000 | Hình học |
+| D25 | 123.957 | 30000 | 19000 | 1.90% | pull 18000 | 10 frame đến bước 18000 |
 
 ## Phục hồi và thực thi
 
 Lần đầu log cũ dừng ở 72.900 và restart ở 72.000. Lần kế tiếp log dừng ở 108.500 và restart ở 108.000. Hai lần nối phục hồi fix lat và pull, giữ Lz0 = 158,699433371013 Å và tính lại lần lượt 900 và 500 bước. Riêng chuỗi D35 có thêm 127100 bước so với log ban đầu, trong đó 91500 bước sau lần khởi động lại gần nhất.
+
+D25 khôi phục NPT từ bước 6.000 sau khi tiến trình dừng ở 6.400. Đã kiểm tra năm dòng chồng và chỉ tính lại 400 bước.
 
 Dùng lệnh `topic06/task resume` sau khi kiểm tra khóa, PID và tiến độ từng ca. Tên gói trong thư mục live và [checksum](data/recovery.sha256) theo từng ca. Gói được giải nén thử và kiểm tra với LAMMPS. Dữ liệu nặng phụ thuộc vào ổ Cloud. Git lưu các bảng và mã. Xem [README](README.md) về cách phục hồi.
 

@@ -1,5 +1,5 @@
 case,seed,status,analyzed_frames,first_peak_step,first_nonzero_DXA_step,previous_DXA_step,first_closed_111_step,confirmed_twin_step,confirmation_frame,max_V_V0_step
 D00,84532,sampled,101,100800,132000,130000,,128000,130000,
 D15,84532,sampled,101,101300,126000,124000,,122000,124000,120000
-D25,84532,missing production frames,0,,,,,,,
+D25,84532,sampled,10,,,,,,,8000
 D35,84532,sampled,101,101000,114000,112000,,110000,112000,112000

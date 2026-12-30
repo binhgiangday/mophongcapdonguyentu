@@ -1,16 +1,11 @@
 [
   "MD endpoints or frame continuity",
-  "D25 probe controls",
   "D25 mesh coverage",
   "D25 ptm coverage",
   "D25 dxa coverage",
   "D25 twin-screen coverage",
   "D25 region-stress coverage",
-  "fit-sensitivity",
-  "lateral-blocks",
-  "npt-blocks",
   "same-strain-200000",
-  "D25-slices-000000",
   "D25-slices-200000",
   "final four-case manuscript and interpretation"
 ]
