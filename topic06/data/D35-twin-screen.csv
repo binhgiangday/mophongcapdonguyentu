@@ -1,8 +1,8 @@
 case,seed,step,strain,source,candidate_atoms,status,BCC_checked,cell_shear_p95,cell_D2_A2_p95,candidate_shear_median,candidate_D2_A2_median,pooled_normal_112_misfit_deg,pooled_thickness_A
 D35,84532,0,0.0,live/D35/pull/part-000000/frame.0.gz,0,no orientation candidates,122475,,,,,,
-D35,84532,2000,0.002,live/D35/pull/part-000000/frame.2000.gz,0,no orientation candidates,122475,,,,,,
-D35,84532,4000,0.004,live/D35/pull/part-000000/frame.4000.gz,0,no orientation candidates,122475,,,,,,
-D35,84532,6000,0.006,live/D35/pull/part-000000/frame.6000.gz,0,no orientation candidates,122475,,,,,,
+D35,84532,2000,0.002,live/D35/pull/part-000000/frame.2000.gz,0,no orientation candidates,122475,0.03874758574353853,1.077179453996571,,,,
+D35,84532,4000,0.004,live/D35/pull/part-000000/frame.4000.gz,0,no orientation candidates,122475,0.038624717620835906,1.0454535734362171,,,,
+D35,84532,6000,0.006,live/D35/pull/part-000000/frame.6000.gz,0,no orientation candidates,122475,0.039424694281364935,1.06133221009266,,,,
 D35,84532,8000,0.008,live/D35/pull/part-000000/frame.8000.gz,0,no orientation candidates,122475,0.04006286186288246,1.0518342764516284,,,,
 D35,84532,10000,0.01,live/D35/pull/part-000000/frame.10000.gz,0,no orientation candidates,122475,0.04043848812293051,1.056474222652537,,,,
 D35,84532,12000,0.012,live/D35/pull/part-000000/frame.12000.gz,0,no orientation candidates,122475,0.04138911342465734,1.0541075381444998,,,,

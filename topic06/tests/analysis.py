@@ -84,6 +84,8 @@ def test_production_tables():
                 assert int(r["step"]) in steps
                 if case == "D00":
                     assert not r["central_nm3"] and not r.get("V_V0")
+                    if r["step"]=="0" and r["probe_A"]=="3.3" and r["empty_regions"]=="0":
+                        assert float(summary["f_mesh"]) == float(summary["f_mesh_pct"]) == 0
                 elif r["step"] == "0" and r["probe_A"] == "3.3" and r["central_nm3"]:
                     np.testing.assert_allclose(float(r["V_V0"]),1)
 

@@ -1,6 +1,5 @@
 [
   "MD endpoints or frame continuity",
-  "D00 probe controls",
   "D00 mesh coverage",
   "D00 ptm coverage",
   "D00 dxa coverage",
@@ -21,7 +20,6 @@
   "lateral-blocks",
   "npt-blocks",
   "same-strain-200000",
-  "D00-slices-000000",
   "D00-slices-200000",
   "D15-slices-000000",
   "D15-slices-200000",

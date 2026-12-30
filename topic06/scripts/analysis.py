@@ -109,6 +109,10 @@ def main():
             if baseline is not None and baseline["central_nm3"]:
                 summary["f_mesh"] = float(baseline["central_nm3"])/float(baseline["box_nm3"])
                 summary["f_mesh_pct"] = 100*summary["f_mesh"]
+            elif (case=="D00" and baseline and baseline["region_status"]=="dense control"
+                  and int(baseline["empty_regions"])==0 and float(baseline["empty_total_nm3"])==0):
+                # Measured zero initial porosity. There is no central V0 for normalization.
+                summary.update(f_mesh=0.0, f_mesh_pct=0.0)
         for stage, fields in (("eq", EQ), ("pull", PULL)):
             by_step, frames = stages(case, stage)
             stage_dir = LIVE/case/stage
