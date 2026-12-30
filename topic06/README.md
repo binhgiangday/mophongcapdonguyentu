@@ -64,3 +64,16 @@ Kết quả kiểm thử nằm trong `data/check-*.txt`. Báo cáo lấy bảng 
 Khi đã có dữ liệu thật, chạy `topic06/task checkpoint` rồi `topic06/task bundle D35`. Gói TAR trong `topic06/live/` có tên theo stage và bước, kèm SHA-256. Công cụ cắt log theo mốc restart, kiểm tra lịch dump, giải nén thử, đọc lại từng restart đã chọn và đếm nguyên tử từng frame. Dùng `sha256sum -c` với tệp checksum trong thư mục chứa gói. Giải nén từ gốc một checkout mới bằng `tar -xf` với tên gói. Với cùng phiên bản phần mềm, `topic06/task resume` sẽ dùng checkpoint đã lưu. Gói của một ca chỉ chứa dữ liệu ca đó. Lưu các gói và mã nguồn cùng nhau.
 
 Để ghi nhận ứng suất chảy vận hành, đỉnh phải có sụt bền theo ngưỡng đã định. Trong cửa sổ quanh đỉnh, yêu cầu một frame trước đỉnh sạch DXA và hai frame liên tiếp từ đỉnh trở đi đều có đường họ a/2⟨111⟩, cách nhau tối đa 2.000 bước. Bảng mechanics ghi ba bước bằng chứng. Trường hợp còn lại giữ ô chảy trống kèm lý do. Phép đo này chỉ xác nhận sự kết hợp giữa đỉnh và khởi phát hoạt động lệch mạng trong độ phân giải hiện có. Phát vòng từ lỗ cần kiểm chứng hình học đường riêng. Danh mục thiếu để hoàn tất báo cáo nằm ở `report/pending.json`.
+
+## Phân tích sự kiện D35
+
+Dùng các lệnh sau từ gốc repository khi đã có dump liên tục qua 118.000. Bước extract dùng OVITO. Bước fit cần SciPy. Xem tiêu chí hình học và độ chồng lấn trong phụ lục báo cáo.
+
+```bash
+source activate.sh
+export OVITO_THREAD_COUNT=1 OPENBLAS_NUM_THREADS=1
+python topic06/scripts/bands.py extract D35 108000 110000 112000 114000 116000 118000
+/usr/bin/python3 topic06/scripts/bands.py fit D35 108000 110000 112000 114000 116000 118000
+```
+
+Dùng `topic06/task event D35 108000 112000` sau khi phát lại đủ đoạn tương ứng. CSV replay lưu riêng sai khác nhiệt độ, ứng suất và tọa độ tại các khung dùng chung. Trường matched cho biết mức khớp theo dung sai của script. Khi vượt ngưỡng, chỉ diễn giải kết quả như một quỹ đạo chẩn đoán độc lập.

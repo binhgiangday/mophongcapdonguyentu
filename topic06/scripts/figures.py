@@ -116,7 +116,7 @@ def mechanics():
             case = row["case"]
             raw=table(f"{case}-pull")
             x=arr(raw,"strain")
-            mask=x<=max(0.015,float(row.get("offset_strain") or 0)*1.2)
+            mask=x<=max(0.035,float(row.get("offset_strain") or 0)*1.2)
             e,b=float(row["E_GPa"]),float(row["intercept_GPa"])
             ax.plot(100*x[mask],arr(raw,"stress_GPa")[mask],c=COLORS[case],lw=1,label="MD")
             ax.plot([0.1,0.8],b+e*np.array([0.001,0.008]),c="#167167",lw=1.8,label="Elastic fit")
@@ -182,6 +182,14 @@ def panels():
             continue
         case_summary = next(r for r in table("mechanics") if r["case"]==case)
         wanted = {0,200000,int(folders[-1].stem)}
+        for row in table(f"{case}-dxa"):
+            if float(row["total_nm"])>0:
+                point=int(row["step"])
+                wanted.update((point-2000,point,point+2000))
+                break
+        if table(f"{case}-bands"):
+            onset=int(table(f"{case}-bands")[0]["step"])
+            wanted.update((onset-2000,onset,onset+2000))
         for key in ("first_peak_strain","UTS_strain"):
             if case_summary.get(key):
                 point = float(case_summary[key])*1e6

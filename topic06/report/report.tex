@@ -20,7 +20,7 @@
 \end{center}
 
 \section*{Abstract}
-Four periodic [001]-oriented BCC tantalum cells were built with void diameters of 0, 1.5, 2.5, and 3.5 nm. The recovered 3.5 nm cell reached the prescribed 30 ps isothermal-isobaric equilibration. Its subsequent production trajectory in this record reaches \DMaxStrain\% engineering strain, with a maximum sampled axial Cauchy stress of \DMaxStress\ GPa over the available interval. The initial central void measured \DZeroMesh\ nm$^3$ with a 3.3~\AA\ alpha-shape probe. The complete four-diameter comparison, onset of plasticity, and growth through 20\% require further simulation.
+Four periodic [001]-oriented BCC tantalum cells were built with void diameters of 0, 1.5, 2.5, and 3.5 nm. The recovered 3.5 nm cell reached the prescribed 30 ps isothermal-isobaric equilibration. Its subsequent production trajectory in this record reaches \DMaxStrain\% engineering strain, with a maximum sampled axial Cauchy stress of \DMaxStress\ GPa over the available interval. The initial central void measured \DZeroMesh\ nm$^3$ with a 3.3~\AA\ alpha-shape probe. Twin-compatible bands first appear at 11.0\% strain, followed by an open DXA segment at 11.4\% in the production frames. The complete four-diameter comparison requires further simulation.
 
 \section{Introduction}
 A cavity in crystalline tantalum can modify the small-strain response, redistribute stress, and act as a source for plastic deformation. This study asks how cavity size changes apparent modulus, the first stress instability, and ultimate tensile strength. It also tests whether the first stress drop coincides with cavity growth beyond an affine control, emission of $a\langle111\rangle/2$ dislocations, or formation of a BCC twin band. In the fixed box used here, changing diameter also changes porosity and the spacing between adjacent cavity surfaces. Each model represents a periodic array of cavities.
@@ -135,6 +135,22 @@ Case & Last frame & Before DXA & First DXA & First 111 loop & Twin & Max $V/V_0$
 \clearpage
 \IfFileExists{../figures/D35-slices-000000.pdf}{\statefigure{0.83}{D35-slices-000000}{D35 at the start of tensile loading. Blue marks BCC in the PTM panels and orange marks the remaining sites. DXA geometry is clipped to the same 5.2~\AA\ slabs. The stress estimate is shown at fixed color limits.}{fig:slice}}{}
 
+\subsection{Twin-band and dislocation sequence in D35}
+The last frame without a $\Sigma 3$ candidate was at 10.8\% strain. Two bands at 11.0\% persist at 11.2\% (Table~\ref{tab:bands}). Their orientation, boundary geometry and shear support BCC twinning. The first DXA signal at 11.4\% is a 0.397 nm open segment with Burgers vector $a[1\bar{1}1]/2$. Its nearest sampled point lies 2.45 nm from the cavity center. That segment alone cannot establish loop emission from the surface. The apparent chronology depends on thermal disorder, the 0.2 percentage-point sampling interval and the sensitivity of DXA in highly strained regions.
+\begin{table}[H]
+\centering
+\caption{D35 bands with at least 500 sites. Angles are median deviations in degrees. Overlap uses the intersection of IDs divided by the smaller cluster size for the same variant at the preceding frame.}
+\label{tab:bands}
+\begin{tabular}{rrrrrrr}\toprule
+Step & Plane normal & Shear axis & Sites & Normal & Shear & Overlap\\\midrule
+\BandsTable\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\subsection{Matched views across the stress drop}
+\statefigure{0.80}{D35-slices-110000}{D35 at the first sampled twin-band frame. The PTM view marks BCC sites in blue, including reoriented BCC. The orientation and shear checks in Table~\ref{tab:bands} distinguish the bands.}{fig:twinframe}
+\statefigure{0.80}{D35-slices-116000}{D35 after the first open DXA segment. Only portions of lines inside the displayed slabs are drawn. Compare the shape and stress field with Fig.~\ref{fig:twinframe}.}{fig:after}
+\clearpage
 \section{Discussion}
 The continuum porosity and site deficit vary as expected for a sphere cut through a discrete lattice (Table~\ref{tab:runs}). The difference between these geometric measures and the D35 alpha-shape porosity (Table~\ref{tab:mech}) reflects their different definitions. The initial mesh lies along a surface constructed from atom centers. Initial local surface stresses also differ from the far-field mean before tensile strain is applied. For D35 the raw response recrosses the offset line near 2.7\% strain. None of the crossings clears the prescribed negative mean margin of two residual standard deviations during the following 0.1 percentage points. The proof stress therefore remains unresolved under this criterion. A comparison of strength across diameters requires the remaining loading curves.
 
@@ -142,7 +158,7 @@ The continuum porosity and site deficit vary as expected for a sphere cut throug
 A single seed per diameter supports trajectory-level observations. Adjacent frames are temporally correlated. The strain rate of $10^9$ s$^{-1}$ and nanometer periodic ligaments can affect thermally activated nucleation, apparent onset stress, and defect interactions. The EAM model constrains elastic, surface, and defect energetics, and the Ravelo study considers shock loading rather than the tensile benchmark used here. Probe radius and thermal disorder affect inferred void boundaries and PTM classification. Frame cadence, length definition, and periodic image interactions limit inference about individual loops and twins.
 
 \section{Conclusions}
-The four production-scale geometries and the D35 equilibration pass the available geometry and restart checks. Tables~\ref{tab:runs}--\ref{tab:event} delimit the measured loading and atomistic observations. The changes of modulus, yield, and UTS across diameter, the event sequence, and growth at 20\% remain open.
+The four production-scale geometries and the D35 equilibration pass the available geometry and restart checks. Tables~\ref{tab:runs}--\ref{tab:event} delimit the measured loading and atomistic observations. The D35 smoothed peak at 10.10\% precedes the first resolved twin bands and subsequent detectable DXA activity. This ordering precludes assignment of the peak to a specific slip loop from these frames. The changes in modulus, yield and UTS across diameters remain open.
 
 \begin{thebibliography}{9}\small
 \bibitem{ravelo} R. Ravelo et al., Shock-induced plasticity in tantalum single crystals, \emph{Phys. Rev. B} 88, 134101 (2013). \url{https://doi.org/10.1103/PhysRevB.88.134101}.
@@ -154,6 +170,8 @@ The four production-scale geometries and the D35 equilibration pass the availabl
 \end{thebibliography}
 
 \appendix
+\section{Band identification}
+Within the 8-degree cubic orientation tolerance, each candidate was assigned to the compatible twin system with the greatest absolute projected shear. We estimated the deformation gradient from the parent neighbor shell within 4~\AA\ of each atom and removed the macroscopic box extension. Atoms with projected shear magnitude at least 0.25 were connected within 4.1~\AA\ in the periodic parent cell. Local planes were fitted by PCA within 10~\AA\ with at least 20 points and a smallest-to-middle covariance eigenvalue ratio below 0.35. We required at least 100 sites, planar neighborhoods at half the sites or more, median normal and shear-axis deviations within 10 and 15 degrees, respectively, and at least 70\% membership overlap over successive frames. These exploratory filters describe the observed bands. They do not measure a population probability.
 \section{Reproduction}
 Use LAMMPS 22 Jul 2025 Update 4 with MPICH 4.3.2, OVITO 3.17.2, and Python as specified in the environment record. From the repository root run \texttt{topic06/task build all} then \texttt{topic06/task resume}. Parse thermo with \texttt{topic06/task analyze}. Process production frames with \texttt{topic06/task micro D35}, then rerun analysis before generating figures and this report. Timestep, seed, and source segment are preserved in each table. The checkpoint digest ledger records readable binary states. All archived and current production quantities in this report trace to the raw production series or the full-size geometry.
 \end{document}

@@ -36,6 +36,10 @@ def main():
         value = base["central_nm3"] if base else None
         dxa=rows(f"{case}-dxa")
         twin=rows(f"{case}-twin-screen")
+        bands=rows(f"{case}-bands")
+        confirmed=next((int(b["step"]) for b in bands if b["passes_geometry"]=="True"
+                        and float(b["prior_overlap"])>=0.7),None)
+        twin_onset=confirmed-2000 if confirmed else None
         first_line=next((a for a in dxa if float(a["total_nm"])>0),None)
         first_before=None
         if first_line:
@@ -61,7 +65,7 @@ def main():
                            first_nonzero_DXA_step=first_line["step"] if first_line else None,
                            previous_DXA_step=first_before,
                            first_closed_111_step=first_loop["step"] if first_loop else None,
-                           confirmed_twin_step=None,
+                           confirmed_twin_step=twin_onset,confirmation_frame=confirmed,
                            max_V_V0_step=max_void["step"] if max_void else None))
         growth.append(dict(case=case,seed=r["seed"],status=status,V0_nm3=value,
                            max_V_V0=max_void["V_V0"] if max_void else None,
@@ -73,6 +77,13 @@ def main():
                             number(r["yield_GPa"]),number(r["offset_GPa"]),
                             number(r["first_peak_GPa"]),number(r["sampled_max_GPa"]),number(r["UTS_GPa"])])+r" \\")
         if case == "D35":
+            band_table=[]
+            for b in bands:
+                if int(b["step"])<=114000 and int(b["atoms"])>=500:
+                    band_table.append(" & ".join([b["step"],b["plane"],b["direction"],b["atoms"],
+                                      number(b["normal_error_deg"],2),number(b["shear_angle_deg"],2),
+                                      number(b["prior_overlap"],3)])+r" \\")
+            doc.append(macro("BandsTable","\n".join(band_table)))
             for m in rows("D35-mesh"):
                 if m["step"]=="0":
                     probe_table.append(f"{m['probe_A']} & {number(m['central_nm3'])} & {m['empty_regions']}"+r" \\")
@@ -107,7 +118,7 @@ def main():
             continue
         event_table.append(" & ".join([case,last_mesh,str(first_before) if first_before is not None else "--",
                            first_line["step"] if first_line else "--",
-                           first_loop["step"] if first_loop else "--", "--",
+                           first_loop["step"] if first_loop else "--", str(twin_onset or "--"),
                            max_void["step"] if max_void else "--"])+r" \\")
     fit_table=[]
     for r in rows("fit-sensitivity"):

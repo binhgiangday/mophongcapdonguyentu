@@ -59,6 +59,15 @@ def pack(case):
                     break
             if record["stage"]=="pull" and not set(range(0,limit+1,2000))<=seen:
                 raise ValueError("Missing scheduled frames")
+        if last["stage"]=="pull":
+            panels=LIVE/"panels"/case
+            sources.extend(p for p in panels.glob("*.npz") if int(p.stem)<=step)
+            if case=="D35":
+                for t in (100000,108000,112000):
+                    for anchor in (base/"pull").glob(f"part-*/checkpoint.preserved.{t}"):
+                        if t<step and anchor not in sources:
+                            assert inspect(anchor,n,2)[0]==t
+                            sources.append(anchor)
         for path in sources:
             archive.add(path,arcname=str(path.relative_to(ROOT.parent)),recursive=False)
     with tempfile.TemporaryDirectory(dir=LIVE) as directory:

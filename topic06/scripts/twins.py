@@ -26,7 +26,7 @@ def quaternion_matrices(q):
                      2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)), axis=1).reshape(-1,3,3)
 
 
-def twin_screen(q, valid, offsets, shear, d2):
+def twin_screen(q, valid, offsets, shear, d2, *, export=None):
     sym = cubic_group()
     n_valid = int(valid.sum())
     remote = np.linalg.norm(offsets[valid],axis=1) > 50
@@ -53,6 +53,8 @@ def twin_screen(q, valid, offsets, shear, d2):
         equivalent = (variant@sym).reshape(24,9)
         candidates |= np.max(flat_relative @ equivalent.T,axis=1) >= thresholds
     picked = indices[candidates]
+    if export is not None:
+        export(picked, relative[candidates])
     status["candidate_atoms"] = len(picked)
     if not len(picked):
         return status
