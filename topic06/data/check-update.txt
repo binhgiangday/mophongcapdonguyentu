@@ -1,5 +1,6 @@
 D00 eq 30000 live/D00/eq/part-000000/end.restart
-D00 pull 138000 live/D00/pull/part-000000/checkpoint.preserved.138000
+D00 pull 200000 live/D00/pull/part-000000/end.restart
+D15 eq 1000 live/D15/eq/part-000000/checkpoint.preserved.1000
 D35 eq 30000 live/D35/eq/part-000000/end.restart
 D35 pull 200000 live/D35/pull/part-000002/end.restart
 PASS PDF text, page numbering, references and measured D35 initial void, 11 pages
