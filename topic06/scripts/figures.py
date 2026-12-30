@@ -27,7 +27,7 @@ def arr(data, key):
 
 def save(fig,name):
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT/f"{name}.pdf")
+    fig.savefig(OUT/f"{name}.pdf",dpi=300)
     fig.savefig(OUT/f"{name}.png",dpi=300)
     plt.close(fig)
 
@@ -42,7 +42,7 @@ def geometries():
         xyz = coordinates(path)
         xyz = ((xyz/length)%1-0.5)*length/10
         sel = abs(xyz[:,1])<=0.18
-        ax.scatter(xyz[sel,0],xyz[sel,2],s=0.65,c=COLORS[case],rasterized=True,linewidths=0)
+        ax.scatter(xyz[sel,0],xyz[sel,2],s=1.65,c=COLORS[case],rasterized=True,linewidths=0)
         ax.set(title=LABELS[case],xlabel="X (nm)",aspect="equal")
         ax.set_xlim(-6,6)
         ax.set_ylim(-8,8)
@@ -219,11 +219,11 @@ def panels():
                            xlabel="X (nm)",ylabel=("Z" if row==0 else "Y")+" (nm)")
                     ax.set_title(f"{title} · "+("PTM" if j==0 else "DXA" if j==1 else "Virial axial stress"))
                     if j==2:
-                        image=ax.scatter(*xy.T,c=sigma[selected],s=2,cmap="RdBu_r",vmin=-12,vmax=12,
+                        image=ax.scatter(*xy.T,c=sigma[selected],s=5.2,cmap="RdBu_r",vmin=-12,vmax=12,
                                          linewidths=0,rasterized=True)
                     else:
                         colors = np.where(bcc[selected],"#537f9c","#d67b37") if j==0 else "#b1b5b5"
-                        ax.scatter(*xy.T,c=colors,s=2,linewidths=0,rasterized=True)
+                        ax.scatter(*xy.T,c=colors,s=5.2,linewidths=0,rasterized=True)
                         if j==1 and len(segments):
                             clipped=clip_segments(segments, normal, 0.26)
                             ax.add_collection(LineCollection(clipped[:,:,project],colors="#741a95",lw=1.0))
@@ -251,7 +251,7 @@ def matched_panels():
                 ax=axes[i,j]
                 mask=abs(points[:,normal])<=0.26
                 xy=points[mask][:,pair]
-                image=ax.scatter(*xy.T,c=sigma[mask],s=1.8,cmap="RdBu_r",vmin=-12,vmax=12,
+                image=ax.scatter(*xy.T,c=sigma[mask],s=5.2,cmap="RdBu_r",vmin=-12,vmax=12,
                                  linewidths=0,rasterized=True)
                 ax.set(xlim=(-4.5,4.5),ylim=(-4.5,4.5),aspect="equal")
                 ax.plot([2.8,3.8],[-3.9,-3.9],color="black",lw=1.5)
