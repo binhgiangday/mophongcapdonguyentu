@@ -17,11 +17,6 @@
   "D25 dxa coverage",
   "D25 twin-screen coverage",
   "D25 region-stress coverage",
-  "D35 mesh coverage",
-  "D35 ptm coverage",
-  "D35 dxa coverage",
-  "D35 twin-screen coverage",
-  "D35 region-stress coverage",
   "fit-sensitivity",
   "lateral-blocks",
   "npt-blocks",
@@ -32,6 +27,5 @@
   "D15-slices-200000",
   "D25-slices-000000",
   "D25-slices-200000",
-  "D35-slices-200000",
   "final four-case manuscript and interpretation"
 ]

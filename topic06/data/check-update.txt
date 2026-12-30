@@ -1,4 +1,5 @@
+D00 eq 1000 live/D00/eq/part-000000/checkpoint.preserved.1000
 D35 eq 30000 live/D35/eq/part-000000/end.restart
-D35 pull 162000 live/D35/pull/part-000002/checkpoint.preserved.162000
-PASS PDF text, page numbering, references and measured D35 initial void, 10 pages
+D35 pull 200000 live/D35/pull/part-000002/end.restart
+PASS PDF text, page numbering, references and measured D35 initial void, 11 pages
 PASS mechanics, periodic geometry, cubic symmetry and available production tables

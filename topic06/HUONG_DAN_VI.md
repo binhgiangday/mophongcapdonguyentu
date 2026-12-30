@@ -65,3 +65,9 @@ Trong dữ liệu kéo D35, ứng suất thô đạt 6,753 GPa ở 10,23% trong 
 Chuỗi chính cách nhau 2.000 bước. Hai dải có mặt biên gần họ {112} và hướng trượt phù hợp ⟨111⟩ ở 11,0% mở rộng ở 11,2%. Đoạn phát lại từ 108.000 đến 112.000 dùng chu kỳ 100 bước. Kiểm tra sai số giữa các dòng thermo và tọa độ chung trước khi dùng bảng replay. Ở 10,87%, cụm lớn trên mặt (1 1 −2) có 76 nguyên tử. Đến 10,88% có 106 và đến 10,89% có 133. Ngưỡng 100 nguyên tử, tiêu chí góc và độ chồng lấn giúp định vị mốc quan sát được. Mốc tạo mầm vật lý có thể sớm hơn.
 
 Đoạn DXA đầu tiên trên lưới 0,2 điểm phần trăm nằm ở 11,4% và hở hai đầu. Tổng chiều dài DXA tăng mạnh sau đó. Để so sánh, mở các tệp trong figures có tên D35-slices-110000 và D35-slices-116000. Màu BCC bao gồm cả nền và dải đã đổi hướng. Dùng thêm D35-bands.csv để đọc sai lệch pháp tuyến, hướng trượt và tỷ lệ nguyên tử chung.
+
+### Kiểm tra chéo đoạn 112.000–114.000
+
+Lệnh `topic06/task event D35 112000 114000` so sánh 21 mẫu nhiệt động, ID và tọa độ nguyên tử cùng ma trận hộp ở hai khung chung với production. Giữ các ngưỡng sai số tuyệt đối của phép đối chiếu (ứng suất dưới 10⁻⁷ GPa, nhiệt độ dưới 10⁻⁵ K, tọa độ dưới 10⁻⁶ Å và từng phần tử ma trận hộp tối đa 10⁻⁸ Å). Cột trống trong bảng sai số tọa độ hoặc hộp cho biết thiếu khung production cùng bước để so sánh. Bảng DXA ghi `matched=False` cho cả đoạn nếu có bất kỳ kiểm tra nào thất bại.
+
+Ở bước 112.000, tọa độ trùng nhưng ứng suất lệch 0,000179743 GPa. Ở bước 114.000, sai khác lớn nhất của ma trận hộp là 2,42×10⁻⁷ Å. Vì vậy chỉ đọc hai bảng `D35-replay-112000-114000*` như một phép kiểm tra riêng về độ nhạy. Đoạn này có tín hiệu DXA ở bước 113.700 và 113.800, mất ở 113.900 và xuất hiện ở 114.000. Chưa đủ bằng chứng để đồng nhất các đoạn đó với cùng một lệch mạng hoặc kết luận có phát vòng kín.

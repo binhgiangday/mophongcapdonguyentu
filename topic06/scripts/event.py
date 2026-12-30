@@ -10,8 +10,8 @@ def compare(primary, replay):
     a = import_file(str(primary)).compute()
     b = import_file(str(replay)).compute()
     np.testing.assert_array_equal(a.particles.identifiers,b.particles.identifiers)
-    np.testing.assert_allclose(a.cell[...],b.cell[...],rtol=0,atol=1e-8)
-    return np.abs(np.asarray(a.particles.positions)-np.asarray(b.particles.positions)).max()
+    cell_error = np.abs(a.cell[...] - b.cell[...]).max()
+    return np.abs(np.asarray(a.particles.positions)-np.asarray(b.particles.positions)).max(), cell_error
 
 
 def main(case, start, end):
@@ -27,14 +27,16 @@ def main(case, start, end):
         assert source[1]==row[1]
         np.testing.assert_allclose(row[13],step*1e-6,atol=1e-10,rtol=0)
         frame=directory/f"frame.{step}.gz"
-        dx=compare(frames[step],frame) if step in frames else None
+        dx, dc = compare(frames[step],frame) if step in frames else (None, None)
         checks.append(dict(case=case,step=step,stress_GPa=row[14],
                            abs_stress_error_GPa=abs(row[14]-source[14]),
-                           abs_temp_error_K=abs(row[2]-source[2]), max_position_error_A=dx))
+                           abs_temp_error_K=abs(row[2]-source[2]), max_position_error_A=dx,
+                           max_cell_error_A=dc))
     basename=DATA/f"{case}-replay-{start}-{end}"
     save_csv(basename.with_suffix(".csv"),checks,list(checks[0]))
     matched=all(r["abs_stress_error_GPa"]<1e-7 and r["abs_temp_error_K"]<1e-5 and
-                (r["max_position_error_A"] or 0)<1e-6 for r in checks)
+                (r["max_position_error_A"] or 0)<1e-6 and
+                (r["max_cell_error_A"] or 0)<=1e-8 for r in checks)
     print("Replay agrees within tolerance:",matched,flush=True)
     rows=[]
     for record in checks:
