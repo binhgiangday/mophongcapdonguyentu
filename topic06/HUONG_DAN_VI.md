@@ -57,3 +57,11 @@ Dùng biến dạng dạng tỷ phần trong hồi quy. Thanh ngang của hình 
 8. **Vì sao V/V₀ lớn hơn 1 chưa đủ chứng minh tăng trưởng dẻo?** Biến dạng affine của hộp và cách dựng mesh đều có thể làm tăng tỉ số.
 9. **Vì sao không gán song tinh từ màu PTM?** Cần góc và trục sai định hướng được xét theo đối xứng, hình học dải và bằng chứng trượt.
 10. **Có thể báo sai số thống kê từ một quỹ đạo không?** Có thể mô tả biến thiên theo khối và độ nhạy phương pháp. So sánh độ phân tán giữa các lần chạy cần seed độc lập.
+
+## 8. Diễn giải sự kiện D35
+
+Trong dữ liệu kéo D35, ứng suất thô đạt 6,753 GPa ở 10,23% trong khi đỉnh đầu trên trung bình trượt nằm ở 10,10%. Ghi hai giá trị vì chúng dùng hai phép đo khác nhau. Ở các bước 102.000 và 104.000, DXA cho tổng độ dài bằng 0. Tiêu chí xác nhận chảy theo DXA ở đỉnh đầu vì vậy chưa đạt.
+
+Chuỗi chính cách nhau 2.000 bước. Hai dải có mặt biên gần họ {112} và hướng trượt phù hợp ⟨111⟩ ở 11,0% mở rộng ở 11,2%. Đoạn phát lại từ 108.000 đến 112.000 dùng chu kỳ 100 bước. Kiểm tra sai số giữa các dòng thermo và tọa độ chung trước khi dùng bảng replay. Ở 10,87%, cụm lớn trên mặt (1 1 −2) có 76 nguyên tử. Đến 10,88% có 106 và đến 10,89% có 133. Ngưỡng 100 nguyên tử, tiêu chí góc và độ chồng lấn giúp định vị mốc quan sát được. Mốc tạo mầm vật lý có thể sớm hơn.
+
+Đoạn DXA đầu tiên trên lưới 0,2 điểm phần trăm nằm ở 11,4% và hở hai đầu. Tổng chiều dài DXA tăng mạnh sau đó. Để so sánh, mở các tệp trong figures có tên D35-slices-110000 và D35-slices-116000. Màu BCC bao gồm cả nền và dải đã đổi hướng. Dùng thêm D35-bands.csv để đọc sai lệch pháp tuyến, hướng trượt và tỷ lệ nguyên tử chung.

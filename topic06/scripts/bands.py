@@ -6,11 +6,14 @@ from series import LIVE, DATA, stages, save_csv
 from twins import cubic_group, twin_screen
 
 
-def extract(case, steps):
+def extract(case, steps, replay=None):
     from ovito.io import import_file
     from ovito.modifiers import PolyhedralTemplateMatchingModifier as PTM
     _,files=stages(case,"pull")
     out=LIVE/case/"bands-ptm"
+    if replay:
+        out=replay/"bands-ptm"
+        files.update({step:replay/f"frame.{step}.gz" for step in steps})
     out.mkdir(exist_ok=True)
     for step in [0,*steps]:
         target=out/f"{step}.npz"
@@ -33,10 +36,12 @@ def extract(case, steps):
         print(step,len(fields.get("picked",[])),flush=True)
 
 
-def fit(case,steps):
+def fit(case,steps,replay=None):
     from scipy.spatial import cKDTree
     from scipy.sparse.csgraph import connected_components
     out=LIVE/case/"bands-ptm"
+    if replay:
+        out=replay/"bands-ptm"
     ref=np.load(out/"0.npz")
     x,cell=ref["xyz"],ref["lengths"]
     tree=cKDTree(x,boxsize=cell)
@@ -112,9 +117,16 @@ def fit(case,steps):
                     projected_shear=np.median(score[subset,k]),prior_overlap=overlap))
         previous=groups
     if rows:
-        save_csv(DATA/f"{case}-bands.csv",rows,list(rows[0]))
+        stem=f"{case}-replay-{replay.name}" if replay else case
+        save_csv(DATA/f"{stem}-bands.csv",rows,list(rows[0]))
 
 
 if __name__=="__main__":
     action,case,*steps=sys.argv[1:]
-    {"extract":extract,"fit":fit}[action](case,list(map(int,steps)))
+    replay=None
+    if action.startswith("replay-"):
+        action=action.removeprefix("replay-")
+        replay=LIVE/"replays"/case/steps.pop(0)
+        if not replay.is_dir():
+            raise FileNotFoundError(replay)
+    {"extract":extract,"fit":fit}[action](case,list(map(int,steps)),replay)

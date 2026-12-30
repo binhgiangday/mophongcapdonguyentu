@@ -1,3 +1,3 @@
 case,seed,stage,step,restart,sha256,bytes,resume
 D35,84532,eq,30000,live/D35/eq/part-000000/end.restart,76f63398f0f84f05a3ae26b3389885d8698e51dbb573f96ea3c1652e4b1346a2,10840402,topic06/task run D35
-D35,84532,pull,128000,live/D35/pull/part-000002/checkpoint.preserved.128000,d91ae6909c7efb4adb66bc957176396b94f4d44630be43f37e46912215682fec,10842107,topic06/task run D35
+D35,84532,pull,162000,live/D35/pull/part-000002/checkpoint.preserved.162000,6c059c25522a4ecb9b94e142598e1cb4275dc2b75cd116678208a21c241d5641,10842107,topic06/task run D35
